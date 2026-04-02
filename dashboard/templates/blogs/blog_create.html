@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+
+{% block title %}Create Blog | Orca{% endblock %}
+
+{% block extra_css %}
+<!-- Summernote CSS -->
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+<style>
+    .note-editor {
+        border: 1px solid #e5e9f2;
+        border-radius: 4px;
+    }
+
+    .note-toolbar {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e5e9f2;
+    }
+
+    .note-editing-area {
+        min-height: 300px;
+    }
+
+    /* Image validation styling */
+    .form-control.is-invalid {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    }
+
+    .form-note.text-danger {
+        color: #dc3545 !important;
+        font-weight: 500;
+    }
+
+    .form-note.text-success {
+        color: #198754 !important;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Create Blog</h3>
+            <div class="nk-block-des text-soft">
+                <p>Add a new blog post or article.</p>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <a href="{% url 'dashboard:blog_list' %}" class="btn btn-outline-light">
+                <em class="icon ni ni-arrow-left"></em>
+                <span>Back to List</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="form-group">
+                            <label class="form-label" for="title">Blog Title</label>
+                            <div class="form-control-wrap">
+                                <input type="text" name="title" id="title" class="form-control"
+                                    placeholder="Enter blog title" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <label class="form-label" for="status">Status</label>
+                            <div class="form-control-wrap">
+                                <select name="status" id="status" class="form-control">
+                                    <option value="draft">Draft</option>
+                                    <option value="published" selected>Published</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="alert alert-info d-flex align-items-center mb-3" role="alert">
+                            <em class="icon ni ni-info-fill me-2"></em>
+                            <div>
+                                <strong>Image Upload Notice:</strong> When adding images to your blog content or as
+                                featured image, please ensure each image is less than 10MB in size. Supported formats:
+                                JPG, PNG, GIF, BMP, WebP, SVG.
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="content">Content</label>
+                            <div class="form-control-wrap">
+                                <textarea name="content" id="content" class="form-control summernote" rows="12"
+                                    placeholder="Write your blog content here..." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-label" for="image">Featured Image</label>
+                            <div class="form-control-wrap">
+                                <input type="file" name="image" id="image" class="form-control" data-max-size="10485760"
+                                    accept="image/jpeg,image/jpg,image/png,image/gif,image/bmp,image/webp,image/svg+xml,.jpg,.jpeg,.png,.gif,.bmp,.webp,.svg">
+                                <div class="form-note">Supported formats: JPG, PNG, GIF, BMP, WebP, SVG (Max: 10MB)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Section -->
+                <div class="card card-bordered mt-4">
+                    <div class="card-inner">
+                        <h6 class="card-title">SEO Settings</h6>
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="meta_title">Meta Title</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" name="meta_title" id="meta_title" class="form-control"
+                                            placeholder="SEO title for search engines">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="meta_description">Meta Description</label>
+                                    <div class="form-control-wrap">
+                                        <textarea name="meta_description" id="meta_description" class="form-control"
+                                            rows="3" placeholder="Brief description for search engines"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="meta_keywords">Meta Keywords</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" name="meta_keywords" id="meta_keywords" class="form-control"
+                                            placeholder="Comma-separated keywords">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <em class="icon ni ni-plus"></em>
+                        <span class="btn-text">Create Blog</span>
+                        <span class="btn-loading d-none">
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            Creating...
+                        </span>
+                    </button>
+                    <a href="{% url 'dashboard:blog_list' %}" class="btn btn-outline-light ms-2">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Summernote JS -->
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+<script>
+    $(document).ready(function () {
+        // Initialize Summernote
+        $('.summernote').summernote({
+            height: 300,
+            minHeight: 200,
+            maxHeight: 500,
+            placeholder: 'Write your blog content here...',
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'underline', 'clear']],
+                ['fontname', ['fontname']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video']],
+                ['view', ['fullscreen', 'codeview', 'help']]
+            ],
+            callbacks: {
+                onImageUpload: function (files) {
+                    // Handle image upload if needed
+                    for (let i = 0; i < files.length; i++) {
+                        uploadImage(files[i], this);
+                    }
+                }
+            }
+        });
+
+        // Auto-generate meta title from blog title
+        $('#title').on('input', function () {
+            const title = $(this).val();
+            if (title && !$('#meta_title').val()) {
+                $('#meta_title').val(title);
+            }
+        });
+
+        // Real-time image validation when file is selected
+        $('#image').on('change', function () {
+            const file = this.files[0];
+            const $fileInput = $(this);
+            const $formNote = $fileInput.siblings('.form-note');
+
+            // Reset any previous error styling
+            $fileInput.removeClass('is-invalid');
+            $formNote.removeClass('text-danger').addClass('text-muted');
+
+            if (file) {
+                console.log(`File selected: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`);
+
+                // Check file size (10MB limit)
+                if (file.size > 10 * 1024 * 1024) {
+                    // Show error styling
+                    $fileInput.addClass('is-invalid');
+                    $formNote.removeClass('text-muted').addClass('text-danger');
+                    $formNote.html('<strong>Error:</strong> Image file is too large. Maximum size is 10MB. Please select a smaller image.');
+
+                    // Clear the file input
+                    $fileInput.val('');
+
+                    // Show alert as well
+                    setTimeout(() => {
+                        showImageErrorModal('Image Too Large', 'The selected image file is too large. Maximum allowed size is 10MB.', 'Please select a smaller image file to continue.');
+                    }, 100);
+
+                    return false;
+                }
+
+                // Check file type
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/bmp', 'image/webp', 'image/svg+xml'];
+                if (!allowedTypes.includes(file.type)) {
+                    // Show error styling
+                    $fileInput.addClass('is-invalid');
+                    $formNote.removeClass('text-muted').addClass('text-danger');
+                    $formNote.html('<strong>Error:</strong> Invalid image format. Please use JPG, PNG, GIF, BMP, WebP, or SVG.');
+
+                    // Clear the file input
+                    $fileInput.val('');
+
+                    // Show alert as well
+                    setTimeout(() => {
+                        showImageErrorModal('Invalid Image Format', 'The selected file format is not supported.', 'Please use JPG, PNG, GIF, BMP, WebP, or SVG format.');
+                    }, 100);
+
+                    return false;
+                }
+
+                // File is valid - show success
+                const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
+                $formNote.removeClass('text-danger').addClass('text-success');
+                $formNote.html(`<strong>✓ Valid image selected:</strong> ${file.name} (${sizeInMB} MB)`);
+
+                console.log(`Valid image selected: ${file.name} (${sizeInMB} MB)`);
+            } else {
+                // No file selected - reset to default
+                $formNote.removeClass('text-danger text-success').addClass('text-muted');
+                $formNote.html('Supported formats: JPG, PNG, GIF, BMP, WebP, SVG (Max: 10MB)');
+            }
+        });
+
+        // Character count for meta description
+        $('#meta_description').on('input', function () {
+            const length = $(this).val().length;
+            const maxLength = 160;
+            const remaining = maxLength - length;
+
+            if (!$(this).next('.char-count').length) {
+                $(this).after(`<small class="char-count text-muted"></small>`);
+            }
+
+            $(this).next('.char-count').text(`${length}/${maxLength} characters`);
+
+            if (remaining < 0) {
+                $(this).next('.char-count').removeClass('text-muted').addClass('text-danger');
+            } else {
+                $(this).next('.char-count').removeClass('text-danger').addClass('text-muted');
+            }
+        });
+
+        // Form submission handling
+        $('form').on('submit', function (e) {
+            const submitBtn = $('#submitBtn');
+            const title = $('#title').val().trim();
+            const content = $('.summernote').summernote('code').trim();
+
+            // Validate required fields
+            if (!title) {
+                e.preventDefault();
+                showValidationModal('Missing Blog Title', 'Please enter a blog title to continue.', 'The blog title is required and cannot be empty.');
+                $('#title').focus();
+                return false;
+            }
+
+            if (!content || content === '<p><br></p>' || content === '<br>') {
+                e.preventDefault();
+                showValidationModal('Missing Blog Content', 'Please enter blog content to continue.', 'The blog content is required and cannot be empty.');
+                $('.summernote').summernote('focus');
+                return false;
+            }
+
+            // Check content size (1MB limit)
+            if (content.length > 1000000) {
+                e.preventDefault();
+                showValidationModal('Blog Content Too Large', 'Blog content is too large. Please reduce the content size.', 'The content exceeds the maximum allowed size of 1MB.');
+                return false;
+            }
+
+            // Validate image file if selected
+            const imageFile = $('#image')[0].files[0];
+            if (imageFile) {
+                if (imageFile.size > 10 * 1024 * 1024) {
+                    e.preventDefault();
+                    showValidationModal('Image Too Large', 'Image file is too large. Maximum size is 10MB.', 'Please select a smaller image file.');
+                    return false;
+                }
+
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/bmp', 'image/webp', 'image/svg+xml'];
+                if (!allowedTypes.includes(imageFile.type)) {
+                    e.preventDefault();
+                    showValidationModal('Invalid Image Format', 'Invalid image format selected.', 'Please use JPG, PNG, GIF, BMP, WebP, or SVG format.');
+                    return false;
+                }
+            }
+
+            // Show loading state
+            submitBtn.find('.btn-text').addClass('d-none');
+            submitBtn.find('.btn-loading').removeClass('d-none');
+            submitBtn.prop('disabled', true);
+
+            // Prevent double submission
+            $(this).find('button[type="submit"]').prop('disabled', true);
+        });
+    });
+
+    function uploadImage(file, editor) {
+        // Simple image upload - you can implement server upload later
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            $(editor).summernote('insertImage', e.target.result);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Custom Image Error Modal
+    function showImageErrorModal(title, message, subtitle) {
+        showValidationModal(title, message, subtitle);
+    }
+
+    // Generic Custom Validation Modal
+    function showValidationModal(title, message, subtitle) {
+        // Remove any existing modal
+        $('#validationModal').remove();
+
+        // Create modal HTML
+        const modalHtml = `
+        <div class="modal fade" id="validationModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg">
+                    <div class="modal-body text-center p-4">
+                        <!-- Error Icon -->
+                        <div class="mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-warning bg-opacity-10 rounded-circle" style="width: 64px; height: 64px;">
+                                <em class="icon ni ni-alert-circle text-warning" style="font-size: 32px;"></em>
+                            </div>
+                        </div>
+                        
+                        <!-- Title -->
+                        <h5 class="mb-2 fw-bold text-dark">${title}</h5>
+                        
+                        <!-- Message -->
+                        <p class="text-muted mb-2">${message}</p>
+                        
+                        <!-- Subtitle -->
+                        <p class="text-muted small mb-4">${subtitle}</p>
+                        
+                        <!-- Button -->
+                        <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">
+                            <em class="icon ni ni-check"></em>
+                            <span>Got it</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+        // Add modal to body
+        $('body').append(modalHtml);
+
+        // Show modal
+        const modal = new bootstrap.Modal(document.getElementById('validationModal'));
+        modal.show();
+
+        // Remove modal from DOM when hidden
+        $('#validationModal').on('hidden.bs.modal', function () {
+            $(this).remove();
+        });
+    }
+</script>
+{% endblock %}

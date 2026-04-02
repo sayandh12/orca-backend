@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Product | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Delete Product</h3>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <div class="alert alert-warning">
+                <em class="icon ni ni-alert-circle"></em>
+                <strong>Warning:</strong> You are about to delete the product "<strong>{{ object.name }}</strong>".
+                This action cannot be undone.
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                    <a href="{% url 'dashboard:product_list' %}" class="btn btn-light">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

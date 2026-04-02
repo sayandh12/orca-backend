@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if lesson %}Edit Lesson{% else %}Add Lesson{% endif %} | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">{% if lesson %}Edit Lesson{% else %}Add Lesson{% endif %}</h3>
+            <div class="nk-block-des text-soft">
+                <p>{% if lesson %}Update detail for lesson: {{ lesson.title }}{% else %}Add a new lesson to module:
+                    {{module.title }}{% endif %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <form action="" method="post" class="form-validate is-alter" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="title">Title</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="form-control" id="title" name="title"
+                                    value="{{ lesson.title }}" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="type">Type</label>
+                            <div class="form-control-wrap">
+                                <select class="form-select js-select2" id="type" name="type" required>
+                                    <option value="video" {% if lesson.type == 'video' %}selected{% endif %}>Video
+                                    </option>
+                                    <option value="article" {% if lesson.type == 'article' %}selected{% endif %}>Article
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" id="video_url_group">
+                        <div class="form-group">
+                            <label class="form-label" for="video_url">Video URL</label>
+                            <div class="form-control-wrap">
+                                <input type="url" class="form-control" id="video_url" name="video_url"
+                                    value="{{ lesson.video_url }}">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" id="duration_group">
+                        <div class="form-group">
+                            <label class="form-label" for="duration_minutes">Duration (min)</label>
+                            <div class="form-control-wrap">
+                                <input type="number" class="form-control" id="duration_minutes" name="duration_minutes"
+                                    value="{{ lesson.duration_minutes|default:0 }}">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Order field removed for auto-ordering -->
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-label" for="description">Description</label>
+                            <div class="form-control-wrap">
+                                <textarea class="form-control no-resize" id="description"
+                                    name="description">{{ lesson.description }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-label" for="content">Content</label>
+                            <div class="form-control-wrap">
+                                <textarea class="form-control no-resize" id="content" name="content"
+                                    rows="6">{{ lesson.content }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="is_active" name="is_active" {% if lesson.is_active or not lesson %}checked{% endif %}>
+                            <label class="custom-control-label" for="is_active">Active</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-lg btn-primary">Save Lesson</button>
+                            <a href="{% url 'dashboard:module_list' %}" class="btn btn-lg btn-light">Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const typeSelect = document.getElementById('type');
+        const videoGroup = document.getElementById('video_url_group');
+        const durationGroup = document.getElementById('duration_group');
+
+        function toggleFields() {
+            if (typeSelect.value === 'article') {
+                videoGroup.style.display = 'none';
+                durationGroup.style.display = 'none';
+            } else {
+                videoGroup.style.display = 'block';
+                durationGroup.style.display = 'block';
+            }
+        }
+
+        // Initial check
+        toggleFields();
+
+        // Listen for changes
+        // Use jQuery change event if select2 is used (as hinted by js-select2 class)
+        // Check if jQuery exists and select2 is initialized
+        if (typeof $ !== 'undefined') {
+            $('#type').on('change', toggleFields);
+        } else {
+            typeSelect.addEventListener('change', toggleFields);
+        }
+    });
+</script>
+{% endblock %}

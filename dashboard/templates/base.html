@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="js">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Softnio">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description"
+        content="A powerful and conceptual apps base dashboard template that especially build for developers and programmers.">
+    <link rel="shortcut icon" href="{% static 'images/orcalogo.png' %}">
+    <title>{% block title %}Dashboard | Orca{% endblock %}</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/dashlite.css' %}?ver=3.3.0">
+    <link id="skin-default" rel="stylesheet" href="{% static 'assets/css/theme.css' %}?ver=3.3.0">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}?v=5.5">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="nk-body ui-rounder has-sidebar ui-light">
+    <div class="nk-app-root">
+        <div class="nk-main">
+            <!-- Sidebar -->
+            {% include 'partials/sidebar.html' %}
+
+            <div class="nk-wrap">
+                <!-- Header -->
+                {% include 'partials/header.html' %}
+
+                <!-- Content -->
+                <div class="nk-content nk-content-fluid">
+                    <div class="container-xl wide-xl">
+                        <div class="nk-content-body">
+                            {% block content %}{% endblock %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                {% include 'partials/footer.html' %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    {% include 'partials/modals.html' %}
+
+
+
+    <!-- Scripts -->
+    <script src="{% static 'assets/js/bundle.js' %}?ver=3.3.0"></script>
+    <script src="{% static 'assets/js/scripts.js' %}?ver=3.3.0"></script>
+
+    <script src="{% static 'js/custom.js' %}"></script>
+    <script src="{% static 'js/image-upload-helper.js' %}?v=1.1"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

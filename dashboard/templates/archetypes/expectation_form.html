@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">{{ title }}</h3>
+            <div class="nk-block-des text-soft">
+                <p>For Archetype: <strong>{{ archetype.name }}</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="id_dimension">Dimension</label>
+                            <div class="form-control-wrap">
+                                {{ form.dimension }}
+                            </div>
+                            {% if form.dimension.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.dimension.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="id_expected_score">Expected Score (0-100)</label>
+                            <div class="form-control-wrap">
+                                {{ form.expected_score }}
+                            </div>
+                            {% if form.expected_score.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.expected_score.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="id_weight">Weight</label>
+                            <div class="form-control-wrap">
+                                {{ form.weight }}
+                            </div>
+                            {% if form.weight.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.weight.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-lg btn-primary">Save Expectation</button>
+                            <a href="{% url 'dashboard:archetype_detail' archetype.pk %}"
+                                class="btn btn-lg btn-light">Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

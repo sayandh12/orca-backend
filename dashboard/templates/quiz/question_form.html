@@ -1,0 +1,317 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">{{ title }}</h3>
+            <div class="nk-block-des text-soft">
+                <p>For Quiz: <strong>{{ quiz.title }}</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <form method="post" id="question-form">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                {% if formset.non_form_errors %}
+                <div class="alert alert-danger">
+                    {{ formset.non_form_errors }}
+                </div>
+                {% endif %}
+
+                <!-- Question Fields -->
+                <h5 class="title mb-3">Question Details</h5>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="form-label" for="id_question_text">Question Text</label>
+                            <div class="form-control-wrap">
+                                {{ form.question_text }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="id_question_type">Question Type</label>
+                            <div class="form-control-wrap">
+                                {{ form.question_type }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="id_financial_dimension">Financial Dimension</label>
+                            <div class="form-control-wrap">
+                                {{ form.financial_dimension }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="id_weight">Weight</label>
+                            <div class="form-control-wrap">
+                                {{ form.weight }}
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-12">
+                        <div class="custom-control custom-switch">
+                            {{ form.is_active }}
+                            <label class="custom-control-label" for="id_is_active">Active</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="preview-hr">
+
+                <!-- Options Formset -->
+                <h5 class="title mb-3">Answer Options</h5>
+                {{ formset.management_form }}
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="options-table">
+                        <thead>
+                            <tr>
+                                <th>Option Text</th>
+                                <th width="150" class="text-center">Score Value</th>
+                                <th width="50" class="text-center"><em class="icon ni ni-trash"></em></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for option_form in formset %}
+                            <tr class="option-row" {% if option_form.DELETE.value %}style="display:none" {% endif %}>
+                                {{ option_form.id }}
+                                {{ option_form.order }} <!-- Hidden Order Field -->
+                                <td class="p-0">
+                                    <div class="form-control-wrap">
+                                        {{ option_form.option_text }}
+                                    </div>
+                                    {% if option_form.option_text.errors %}
+                                    <div class="invalid-feedback d-block px-2">
+                                        {{ option_form.option_text.errors|join:", " }}
+                                    </div>
+                                    {% endif %}
+                                </td>
+                                <td class="p-0">
+                                    <div class="form-control-wrap">
+                                        {{ option_form.score_value }}
+                                    </div>
+                                    {% if option_form.score_value.errors %}
+                                    <div class="invalid-feedback d-block px-2">
+                                        {{ option_form.score_value.errors|join:", " }}
+                                    </div>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center align-middle">
+                                    {% if formset.can_delete %}
+                                    <div class="d-none">
+                                        {{ option_form.DELETE }}
+                                    </div>
+                                    <button type="button"
+                                        class="btn btn-icon btn-trigger text-danger remove-option-btn">
+                                        <em class="icon ni ni-cross-circle-fill"></em>
+                                    </button>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-2">
+                    <button type="button" class="btn btn-outline-primary" id="add-option">
+                        <em class="icon ni ni-plus"></em> Add Option
+                    </button>
+                </div>
+
+                <!-- Empty Form Template -->
+                <div id="empty-form" style="display:none;">
+                    <table>
+                        <tr class="option-row">
+                            {{ formset.empty_form.id }}
+                            {{ formset.empty_form.order }}
+                            <td class="p-0">
+                                <div class="form-control-wrap">
+                                    {{ formset.empty_form.option_text }}
+                                </div>
+                            </td>
+                            <td class="p-0">
+                                <div class="form-control-wrap">
+                                    {{ formset.empty_form.score_value }}
+                                </div>
+                            </td>
+                            <td class="text-center align-middle">
+                                <div class="d-none">
+                                    {{ formset.empty_form.DELETE }}
+                                </div>
+                                <button type="button" class="btn btn-icon btn-trigger text-danger remove-option-btn">
+                                    <em class="icon ni ni-cross-circle-fill"></em>
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+
+
+                <div class="row g-4 mt-2">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-lg btn-primary">Save Question</button>
+                            <a href="{% url 'dashboard:quiz_detail' quiz.pk %}" class="btn btn-lg btn-light">Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const addBtn = document.getElementById('add-option');
+        const tableBody = document.querySelector('#options-table tbody');
+        const totalFormsInput = document.getElementById('id_options-TOTAL_FORMS');
+        const emptyFormTemplate = document.getElementById('empty-form').querySelector('tr');
+        const form = document.getElementById('question-form');
+
+        // Helper to update indices of all forms
+        function updateFormIndices() {
+            const rows = tableBody.querySelectorAll('tr.option-row');
+            let visibleIndex = 1;
+            let totalForms = 0;
+
+            rows.forEach((row, index) => {
+                // Update names and ids for inputs
+                const inputs = row.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => {
+                    const nameRegex = /options-(\d+)-/;
+                    const idRegex = /id_options-(\d+)-/;
+
+                    if (input.name) {
+                        input.name = input.name.replace(nameRegex, `options-${index}-`);
+                    }
+                    if (input.id) {
+                        input.id = input.id.replace(idRegex, `id_options-${index}-`);
+                    }
+                });
+
+                // Update order field if visible (not deleted)
+                if (row.style.display !== 'none') {
+                    const orderInput = row.querySelector('input[name$="-order"]');
+                    if (orderInput) orderInput.value = visibleIndex++;
+                }
+                totalForms++;
+            });
+
+            // Update total forms count
+            totalFormsInput.value = totalForms;
+        }
+
+        // Auto-populate options for Yes/No question type
+        const questionTypeSelect = document.getElementById('id_question_type');
+        if (questionTypeSelect) {
+            questionTypeSelect.addEventListener('change', function () {
+                if (this.value === 'yes_no') {
+                    // Remove all existing visible rows
+                    const rows = tableBody.querySelectorAll('tr.option-row');
+                    rows.forEach(row => {
+                        if (row.style.display !== 'none') {
+                            const deleteCheckbox = row.querySelector('input[name$="-DELETE"]');
+                            const idInput = row.querySelector('input[name$="-id"]');
+                            if (idInput && idInput.value) {
+                                if (deleteCheckbox) deleteCheckbox.checked = true;
+                                row.style.display = 'none';
+                            } else {
+                                row.remove();
+                            }
+                        }
+                    });
+
+                    // Add "Yes" option
+                    addOption('Yes', 1.0);
+                    // Add "No" option
+                    addOption('No', 0.0);
+
+                    updateFormIndices();
+                }
+            });
+        }
+
+        function addOption(text, score) {
+            const formIdx = parseInt(totalFormsInput.value);
+            const newRow = emptyFormTemplate.cloneNode(true);
+            newRow.innerHTML = newRow.innerHTML.replace(/__prefix__/g, formIdx);
+
+            // Set values
+            const textInput = newRow.querySelector('input[name$="-option_text"]');
+            const scoreInput = newRow.querySelector('input[name$="-score_value"]');
+
+            if (textInput) textInput.value = text;
+            if (scoreInput) scoreInput.value = score;
+
+            tableBody.appendChild(newRow);
+            // Increment total forms count manually here as updateFormIndices handles re-indexing but we need unique initial ID
+            totalFormsInput.value = formIdx + 1;
+        }
+
+        // Delegate click for remove buttons
+        tableBody.addEventListener('click', function (e) {
+            // Find closest button, in case user clicked icon inside button
+            const btn = e.target.closest('.remove-option-btn');
+            if (btn) {
+                e.preventDefault(); // Prevent default button action
+                const row = btn.closest('tr');
+                const deleteCheckbox = row.querySelector('input[name$="-DELETE"]');
+                const idInput = row.querySelector('input[name$="-id"]');
+
+                if (idInput && idInput.value) {
+                    // Existing row: mark for deletion and hide
+                    if (deleteCheckbox) deleteCheckbox.checked = true;
+                    row.style.display = 'none';
+                } else {
+                    // New row: remove from DOM
+                    row.remove();
+                }
+                updateFormIndices();
+            }
+        });
+
+        addBtn.addEventListener('click', function () {
+            const formIdx = parseInt(totalFormsInput.value);
+            const newRow = emptyFormTemplate.cloneNode(true);
+
+            // Set initial indices (will be fixed by updateFormIndices)
+            newRow.innerHTML = newRow.innerHTML.replace(/__prefix__/g, formIdx);
+
+            tableBody.appendChild(newRow);
+            updateFormIndices();
+        });
+
+        // Initial update
+        updateFormIndices();
+
+        // Prevent form submission if there are validation errors on client side (optional)
+        // form.addEventListener('submit', function(e) {
+        //     // Logic to check if at least one visible option exists could go here
+        // });
+    });
+</script>
+{% endblock %}

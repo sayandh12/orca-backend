@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Enquiry from {{ enquiry.name }} | Orca{% endblock %}
+
+{% block extra_css %}
+<style>
+    .status-btn {
+        transition: all 0.3s ease;
+    }
+
+    .status-btn.btn-primary:hover {
+        background-color: transparent !important;
+        border-color: #007bff !important;
+        color: #007bff !important;
+    }
+
+    .status-btn.btn-warning:hover {
+        background-color: transparent !important;
+        border-color: #ffc107 !important;
+        color: #ffc107 !important;
+    }
+
+    .status-btn.btn-success:hover {
+        background-color: transparent !important;
+        border-color: #28a745 !important;
+        color: #28a745 !important;
+    }
+
+    .status-btn.btn-secondary:hover {
+        background-color: transparent !important;
+        border-color: #6c757d !important;
+        color: #6c757d !important;
+    }
+
+    .badge.badge-dim.bg-info {
+        color: #ffffff !important;
+    }
+
+    @media (max-width: 720px) {
+
+        /* Stack header content vertically */
+        .nk-block-head .nk-block-between {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 12px;
+        }
+
+        /* Make description full width */
+        .nk-block-head .nk-block-head-content p {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Push buttons below description */
+        .nk-block-head .btn-wrap {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        /* Buttons responsive (no overflow) */
+        .nk-block-head .btn-wrap .btn {
+            flex: 1 1 auto;
+            white-space: nowrap;
+        }
+
+        /* Product information description full width */
+        .card-inner dl.row dt,
+        .card-inner dl.row dd {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Description block spacing */
+        .card-inner .col-12 dl {
+            margin-bottom: 0;
+        }
+
+        /* User profile dropdown (mobile only) */
+        .dropdown-menu {
+            min-width: 180px !important;
+            width: auto !important;
+            padding: 8px 0 !important;
+            border-radius: 10px;
+        }
+
+        .dropdown-menu .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px !important;
+            font-size: 0.85rem;
+        }
+
+        .dropdown-menu .dropdown-item em,
+        .dropdown-menu .dropdown-item svg {
+            font-size: 1rem;
+        }
+
+        /* Change Status card: allow height to grow */
+        .card.card-bordered.shadow-sm.h-100 {
+            height: auto !important;
+        }
+
+        /* 2 buttons per row */
+        .card-inner .d-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px !important;
+        }
+
+        /* Button sizing */
+        .card-inner .d-grid .status-btn {
+            padding: 10px 6px !important;
+            font-size: 0.75rem !important;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        /* Icon spacing */
+        .card-inner .d-grid .status-btn em {
+            margin-right: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* Allow Change Status card to grow naturally */
+        .col-xl-4 .card.card-bordered.shadow-sm.h-100 {
+            height: auto !important;
+            min-height: 340px;
+            /* adjust if needed */
+        }
+
+        /* Add breathing space inside card */
+        .col-xl-4 .card-inner {
+            padding-bottom: 16px !important;
+        }
+    }
+
+    @media (min-width: 721px) and (max-width: 1200px) {
+
+        /* Allow card to grow */
+        .col-xl-4 .card.card-bordered.shadow-sm.h-100 {
+            height: auto !important;
+            min-height: 340px !important;
+            /* ✅ key fix */
+        }
+
+        /* Keep buttons inside card */
+        .col-xl-4 .card-inner.border-top {
+            padding-bottom: 20px !important;
+        }
+
+        /* 2 buttons per row */
+        .col-xl-4 .card-inner.border-top>.d-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 12px !important;
+            width: 100%;
+        }
+
+        /* Buttons fit properly */
+        .col-xl-4 .status-btn {
+            width: 100%;
+            white-space: nowrap;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between align-items-center">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title mb-1">Enquiry from {{ enquiry.name }}</h3>
+            <p class="text-soft mb-0">General enquiry submitted on {{ enquiry.created_at|date:"M j, Y g:i a" }}.</p>
+        </div>
+        <div class="nk-block-head-content">
+            <a href="{% url 'dashboard:enquiry_list' %}" class="btn btn-outline-secondary btn-sm">
+                <em class="icon ni ni-arrow-left"></em>
+                <span>Back to enquiries</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="row g-gs">
+        <div class="col-xl-8">
+            <div class="card card-bordered shadow-sm">
+                <div class="card-inner">
+                    <h5 class="title mb-3">Enquiry Information</h5>
+                    <dl class="row gy-3">
+                        <dt class="col-sm-4 text-muted">Customer Name</dt>
+                        <dd class="col-sm-8">{{ enquiry.name }}</dd>
+
+                        <dt class="col-sm-4 text-muted">Email</dt>
+                        <dd class="col-sm-8">{{ enquiry.email }}</dd>
+
+                        <dt class="col-sm-4 text-muted">Phone</dt>
+                        <dd class="col-sm-8">
+                            {% if enquiry.phone %}
+                            {{ enquiry.phone }}
+                            {% else %}
+                            <span class="text-soft">Not provided</span>
+                            {% endif %}
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">Enquiry Type</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge badge-dim bg-info">{{ enquiry.get_enquiry_type_display }}</span>
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">Message</dt>
+                        <dd class="col-sm-8">{{ enquiry.message|linebreaksbr }}</dd>
+
+                        <dt class="col-sm-4 text-muted">Status</dt>
+                        <dd class="col-sm-8">
+                            {% if enquiry.status == "new" %}
+                            <span class="badge badge-dim bg-primary">New</span>
+                            {% elif enquiry.status == "in_progress" %}
+                            <span class="badge badge-dim bg-warning">In Progress</span>
+                            {% elif enquiry.status == "resolved" %}
+                            <span class="badge badge-dim bg-success">Resolved</span>
+                            {% elif enquiry.status == "closed" %}
+                            <span class="badge badge-dim bg-secondary">Closed</span>
+                            {% else %}
+                            <span class="badge badge-dim bg-light text-soft">{{ enquiry.status|capfirst }}</span>
+                            {% endif %}
+                        </dd>
+
+                        <!-- <dt class="col-sm-4 text-muted">Assigned To</dt>
+                        <dd class="col-sm-8">
+                            {% if enquiry.assigned_to %}
+                            {{ enquiry.assigned_to.get_full_name|default:enquiry.assigned_to }}
+                            {% else %}
+                            <span class="text-soft">Unassigned</span>
+                            {% endif %}
+                        </dd> -->
+
+                        <dt class="col-sm-4 text-muted">Created At</dt>
+                        <dd class="col-sm-8">{{ enquiry.created_at|date:"M j, Y g:i a" }}</dd>
+
+                        <dt class="col-sm-4 text-muted">Updated At</dt>
+                        <dd class="col-sm-8">{{ enquiry.updated_at|date:"M j, Y g:i a" }}</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4">
+            <div class="card card-bordered shadow-sm h-100">
+
+                <!-- Header -->
+                <div class="card-inner">
+                    <h5 class="title mb-4">Change Status</h5>
+
+                    <label class="form-label text-muted mb-2">Current Status</label>
+                    <div id="statusDisplay">
+                        {% if enquiry.status == "new" %}
+                        <span class="badge bg-primary">New</span>
+                        {% elif enquiry.status == "in_progress" %}
+                        <span class="badge bg-warning">In Progress</span>
+                        {% elif enquiry.status == "resolved" %}
+                        <span class="badge bg-success">Resolved</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Closed</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Buttons section -->
+                <div class="card-inner border-top">
+                    <label class="form-label text-muted mb-3">Update to:</label>
+
+                    <div class="d-grid gap-2">
+                        {% if enquiry.status != "new" %}
+                        <a href="{% url 'dashboard:enquiry_update_status' enquiry.id 'new' %}"
+                            class="btn btn-primary btn-sm status-btn">
+                            <em class="icon ni ni-plus-circle"></em>
+                            Mark as New
+                        </a>
+                        {% endif %}
+
+                        {% if enquiry.status != "in_progress" %}
+                        <a href="{% url 'dashboard:enquiry_update_status' enquiry.id 'in_progress' %}"
+                            class="btn btn-warning btn-sm status-btn">
+                            <em class="icon ni ni-clock"></em>
+                            Mark as In Progress
+                        </a>
+                        {% endif %}
+
+                        {% if enquiry.status != "resolved" %}
+                        <a href="{% url 'dashboard:enquiry_update_status' enquiry.id 'resolved' %}"
+                            class="btn btn-success btn-sm status-btn">
+                            <em class="icon ni ni-check-circle"></em>
+                            Mark as Resolved
+                        </a>
+                        {% endif %}
+
+                        {% if enquiry.status != "closed" %}
+                        <a href="{% url 'dashboard:enquiry_update_status' enquiry.id 'closed' %}"
+                            class="btn btn-secondary btn-sm status-btn">
+                            <em class="icon ni ni-cross-circle"></em>
+                            Mark as Closed
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Modules | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Modules</h3>
+            <div class="nk-block-des text-soft">
+                <p>Manage your course modules and lessons.</p>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <div class="toggle-wrap nk-block-tools-toggle">
+                <a href="#" class="btn btn-icon btn-trigger toggle-expand me-n1" data-target="pageMenu"><em
+                        class="icon ni ni-more-v"></em></a>
+                <div class="toggle-expand-content" data-content="pageMenu">
+                    <ul class="nk-block-tools g-3">
+                        <li class="nk-block-tools-opt">
+                            <a href="{% url 'dashboard:module_create' %}"
+                                class="btn btn-sidebar-teal d-none d-md-inline-flex"><em
+                                    class="icon ni ni-plus"></em><span>Add Module</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="nk-block">
+    <div class="row g-3">
+        <!-- Total Modules Card -->
+        <div class="col-xxl-3 col-sm-6">
+            <div class="card card-bordered stats-card bg-professional-secondary">
+                <div class="card-inner py-3 px-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">Total Modules
+                            </h6>
+                            <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{ total_modules }}</span>
+                        </div>
+                        <div class="text-white opacity-50">
+                            <em class="icon ni ni-layers" style="font-size: 1.5rem;"></em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Lessons Card -->
+        <div class="col-xxl-3 col-sm-6">
+            <div class="card card-bordered stats-card bg-professional-info">
+                <div class="card-inner py-3 px-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">Total Lessons
+                            </h6>
+                            <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{ total_lessons }}</span>
+                        </div>
+                        <div class="text-white opacity-50">
+                            <em class="icon ni ni-video" style="font-size: 1.5rem;"></em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered card-stretch">
+        <div class="card-inner-group nk-tb-list nk-tb-ulist">
+            <div class="nk-tb-item nk-tb-head">
+                <div class="nk-tb-col"><span class="sub-text">Order</span></div>
+                <div class="nk-tb-col"><span class="sub-text">Title</span></div>
+                <div class="nk-tb-col nk-tb-col-md"><span class="sub-text">Description</span></div>
+                <div class="nk-tb-col nk-tb-col-md"><span class="sub-text">Status</span></div>
+                <div class="nk-tb-col nk-tb-col-md"><span class="sub-text">Lessons</span></div>
+                <div class="nk-tb-col nk-tb-col-tools text-end">
+                    <span class="sub-text">Actions</span>
+                </div>
+            </div>
+
+            {% for module in modules %}
+            <div class="nk-tb-item">
+                <div class="nk-tb-col">
+                    <span>{{ module.order }}</span>
+                </div>
+                <div class="nk-tb-col">
+                    <span class="tb-lead"><a href="{% url 'dashboard:module_detail' module.pk %}">{{ module.title}}</a></span>
+                </div>
+                <div class="nk-tb-col nk-tb-col-md">
+                    <span class="tb-sub">{{ module.description|truncatechars:50 }}</span>
+                </div>
+                <div class="nk-tb-col nk-tb-col-md">
+                    {% if module.is_active %}
+                    <span class="tb-status text-success">Active</span>
+                    {% else %}
+                    <span class="tb-status text-danger">Inactive</span>
+                    {% endif %}
+                </div>
+                <div class="nk-tb-col nk-tb-col-md">
+                    <span class="tb-sub">{{ module.lessons.count }} Lessons</span>
+                </div>
+                <div class="nk-tb-col nk-tb-col-tools">
+                    <ul class="nk-tb-actions gx-1">
+                        <li>
+                            <div class="drodown">
+                                <a href="#" class="dropdown-toggle btn btn-icon btn-trigger"
+                                    data-bs-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <ul class="link-list-opt no-bdr">
+                                        <li><a href="{% url 'dashboard:module_detail' module.pk %}"><em
+                                                    class="icon ni ni-eye"></em><span>View Lessons</span></a></li>
+                                        <li><a href="{% url 'dashboard:module_update' module.pk %}"><em
+                                                    class="icon ni ni-edit"></em><span>Edit Module</span></a></li>
+                                        <li><a href="{% url 'dashboard:module_delete' module.pk %}"><em
+                                                    class="icon ni ni-trash"></em><span>Delete Module</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            {% empty %}
+            <div class="nk-tb-item">
+                <div class="nk-tb-col" colspan="6">
+                    <span class="text-center">No modules found.</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,2758 @@
+/* ===============================
+   PROFESSIONAL CORPORATE THEME - CLEAN & MODERN
+   =============================== */
+
+/* Import Google Fonts - Professional Style */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Customer Site Matching Colors - Clean & Modern */
+    --primary-red: #E53E3E;
+    --primary-red-hover: #C53030;
+    --primary-red-light: rgba(229, 62, 62, 0.1);
+
+    /* Clean Grays - Matching Customer Site */
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #EEEEEE;
+    --gray-300: #E0E0E0;
+    --gray-400: #BDBDBD;
+    --gray-500: #9E9E9E;
+    --gray-600: #757575;
+    --gray-700: #616161;
+    --gray-800: #424242;
+    --gray-900: #212121;
+
+    /* Customer Site Accent Colors */
+    --accent-blue: #1976D2;
+    --accent-blue-light: #42A5F5;
+    --accent-green: #388E3C;
+    --accent-green-light: #66BB6A;
+    --accent-orange: #F57C00;
+    --accent-orange-light: #FFB74D;
+    --accent-purple: #7B1FA2;
+    --accent-purple-light: #BA68C8;
+
+    /* Card Background Colors - Customer Site Theme */
+    --card-primary: var(--gray-800);
+    --card-secondary: var(--accent-blue);
+    --card-success: var(--accent-green);
+    --card-warning: var(--accent-orange);
+    --card-info: var(--accent-purple);
+    --card-danger: var(--primary-red);
+
+    /* Clean Gradients - Matching Customer Aesthetic */
+    --gradient-primary: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-700) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-light) 100%);
+    --gradient-success: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-light) 100%);
+    --gradient-warning: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-orange-light) 100%);
+    --gradient-info: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-purple-light) 100%);
+    --gradient-danger: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-hover) 100%);
+}
+
+/* Global Typography - Customer Site Matching */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--gray-700);
+    background-color: #FFFFFF !important;
+}
+
+/* Headings - Clean and Modern */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.nk-block-title,
+.page-title,
+.title {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    color: var(--gray-900);
+}
+
+/* Refine specific heading weights */
+h1,
+.h1,
+.nk-block-title.page-title {
+    font-weight: 700;
+}
+
+h2,
+.h2 {
+    font-weight: 600;
+}
+
+/* Body text and paragraphs */
+p,
+.text-soft,
+.nk-block-des {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--gray-600);
+}
+
+/* Lead text */
+.lead,
+.lead-text,
+.tb-lead {
+    font-weight: 500;
+    color: var(--gray-700);
+}
+
+/* Subtitle and supporting text */
+.subtitle {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+/* ===============================
+   CORE THEME OVERRIDES - CUSTOMER SITE MATCHING
+   =============================== */
+
+/* Primary Color System - Matching Customer Site Red */
+.btn-primary {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--primary-red-hover) !important;
+    border-color: var(--primary-red-hover) !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: white !important;
+}
+
+/* ===============================
+   SIDEBAR MENU SYSTEM - CUSTOMER SITE MATCHING
+   =============================== */
+
+/* Sidebar background - Support dark theme */
+.nk-sidebar.is-dark,
+.nk-sidebar[class*="is-dark"] {
+    background-color: #107468 !important;
+    /* Custom Teal */
+    border-right: 1px solid #107468 !important;
+}
+
+/* Center and Pad Logo */
+.nk-sidebar-brand {
+    padding-top: 70px !important;
+    /* Add top padding */
+    padding-bottom: 60px !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+.nk-sidebar.is-dark .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-text,
+.nk-sidebar.is-dark .nk-menu-icon,
+.nk-sidebar.is-dark [class*="nk-menu-icon"] .icon {
+    color: #ffffff !important;
+}
+
+/* Active State Fix - High Contrast */
+.nk-sidebar.is-dark .nk-menu-item.active>.nk-menu-link {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nk-sidebar.is-dark .nk-menu-item.active>.nk-menu-link .nk-menu-icon,
+.nk-sidebar.is-dark .nk-menu-item.active>.nk-menu-link .nk-menu-text {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* Hover State Fix - High Contrast */
+.nk-sidebar.is-dark .nk-menu-item:hover>.nk-menu-link {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+.nk-sidebar.is-dark .nk-menu-item:hover>.nk-menu-link .nk-menu-text,
+.nk-sidebar.is-dark .nk-menu-item:hover>.nk-menu-link .nk-menu-icon,
+.nk-sidebar.is-dark .nk-menu-item:hover>.nk-menu-link [class*="nk-menu-icon"] .icon {
+    color: #120e0e !important;
+}
+
+/* Reset all menu items to default state first */
+.nk-menu-item .nk-menu-link {
+    background-color: transparent !important;
+    color: var(--gray-700) !important;
+    font-weight: 500;
+    border-radius: 8px;
+    margin: 2px 8px;
+    transition: all 0.2s ease;
+}
+
+.nk-menu-item .nk-menu-icon {
+    color: var(--gray-500) !important;
+}
+
+.nk-menu-item .nk-menu-text {
+    color: var(--gray-700) !important;
+}
+
+/* Active states - professional red accent */
+.nk-menu-item.active>.nk-menu-link {
+    background-color: var(--primary-red-light) !important;
+    color: var(--primary-red) !important;
+}
+
+.nk-menu-item.active>.nk-menu-link .nk-menu-icon {
+    color: var(--primary-red) !important;
+}
+
+.nk-menu-item.active>.nk-menu-link .nk-menu-text {
+    color: var(--primary-red) !important;
+    font-weight: 600;
+}
+
+/* Hover states */
+.nk-menu-item:not(.active):hover>.nk-menu-link {
+    background-color: var(--gray-100) !important;
+    color: var(--gray-900) !important;
+}
+
+.nk-menu-item:not(.active):hover>.nk-menu-link .nk-menu-icon {
+    color: var(--gray-700) !important;
+}
+
+.nk-menu-item:not(.active):hover>.nk-menu-link .nk-menu-text {
+    color: var(--gray-900) !important;
+}
+
+/* ===============================
+   LINKS AND TEXT - PROFESSIONAL
+   =============================== */
+
+.text-primary {
+    color: var(--primary-red) !important;
+}
+
+a.text-primary:hover {
+    color: var(--primary-red-hover) !important;
+}
+
+/* ===============================
+   BADGES AND STATUS - PROFESSIONAL
+   =============================== */
+
+.badge.bg-primary,
+.badge.badge-dim.bg-primary {
+    background-color: var(--primary-red) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--green-600) !important;
+}
+
+.badge.bg-info {
+    background-color: var(--blue-600) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--orange-600) !important;
+    color: white !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--primary-red) !important;
+}
+
+/* ===============================
+   FORM CONTROLS - PROFESSIONAL
+   =============================== */
+
+.form-control:focus {
+    border-color: var(--primary-red) !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.25) !important;
+}
+
+/* ===============================
+   DASHBOARD STATISTICS CARDS - CUSTOMER SITE MATCHING
+   =============================== */
+
+/* Customer Site Matching Card Backgrounds */
+.card.bg-professional-primary {
+    background: var(--gradient-primary) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(66, 66, 66, 0.15) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-professional-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(66, 66, 66, 0.25) !important;
+}
+
+.card.bg-professional-secondary {
+    background: var(--gradient-secondary) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(25, 118, 210, 0.15) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-professional-secondary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(25, 118, 210, 0.25) !important;
+}
+
+.card.bg-professional-success {
+    background: var(--gradient-success) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(56, 142, 60, 0.15) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-professional-success:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(56, 142, 60, 0.25) !important;
+}
+
+.card.bg-professional-warning {
+    background: var(--gradient-warning) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(245, 124, 0, 0.15) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-professional-warning:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(245, 124, 0, 0.25) !important;
+}
+
+.card.bg-professional-info {
+    background: var(--gradient-info) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(123, 31, 162, 0.15) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-professional-info:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(123, 31, 162, 0.25) !important;
+}
+
+.card.bg-professional-danger {
+    background: var(--gradient-danger) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(229, 62, 62, 0.15) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-professional-danger:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(229, 62, 62, 0.25) !important;
+}
+
+/* Legacy coffee theme overrides - replace with professional colors */
+.card.bg-coffee-brown {
+    background: var(--gradient-primary) !important;
+    color: white !important;
+    border: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-coffee-brown:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(31, 41, 55, 0.15);
+}
+
+.card.bg-coffee-orange {
+    background: var(--gradient-secondary) !important;
+    color: white !important;
+    border: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-coffee-orange:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
+}
+
+.card.bg-coffee-yellow {
+    background: var(--gradient-success) !important;
+    color: white !important;
+    border: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-coffee-yellow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(5, 150, 105, 0.15);
+}
+
+.card.bg-coffee-yellow .text-white {
+    color: white !important;
+}
+
+.card.bg-coffee-dark {
+    background: var(--gradient-warning) !important;
+    color: white !important;
+    border: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.bg-coffee-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(234, 88, 12, 0.15);
+}
+
+/* ===============================
+   CONTENT AREA - CUSTOMER SITE MATCHING
+   =============================== */
+
+.nk-content {
+    background-color: #FFFFFF !important;
+}
+
+/* Cards - Clean white with subtle shadows like customer site */
+.card {
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+    background-color: white !important;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Page titles */
+.nk-block-title.page-title {
+    color: var(--gray-900) !important;
+    font-weight: 700;
+}
+
+.nk-block-des.text-soft {
+    color: var(--gray-600) !important;
+}
+
+/* ===============================
+   TABLE STYLING - PROFESSIONAL
+   =============================== */
+
+.table thead th {
+    background-color: var(--gray-50) !important;
+    border-bottom: 1px solid var(--gray-200) !important;
+    color: var(--gray-700) !important;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.table tbody tr:hover {
+    background-color: var(--gray-50) !important;
+}
+
+.table tbody td {
+    border-bottom: 1px solid var(--gray-100) !important;
+    color: var(--gray-700);
+}
+
+/* ===============================
+   BUTTONS - PROFESSIONAL
+   =============================== */
+
+.btn {
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-secondary {
+    color: var(--gray-600) !important;
+    border-color: var(--gray-300) !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--gray-600) !important;
+    border-color: var(--gray-600) !important;
+    color: white !important;
+}
+
+.btn-outline-danger {
+    color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: white !important;
+}
+
+/* ===============================
+   ADMIN PROFILE PAGE - PROFESSIONAL THEME
+   =============================== */
+
+/* Only apply to pages with "Admin Profile" title - Professional design */
+body:has(.nk-block-title:contains("Admin Profile")) .card {
+    background: white !important;
+    border: 1px solid var(--gray-200) !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+}
+
+/* Profile page header styling */
+body:has(.nk-block-title:contains("Admin Profile")) .nk-block-title.page-title {
+    color: var(--gray-900) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 1.5rem !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .nk-block-head .text-soft {
+    color: var(--gray-600) !important;
+    font-size: 0.9rem !important;
+}
+
+/* Card titles - professional styling */
+body:has(.nk-block-title:contains("Admin Profile")) .card .title {
+    color: var(--gray-900) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 1.1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+/* Profile information labels */
+body:has(.nk-block-title:contains("Admin Profile")) .card dt.text-muted,
+body:has(.nk-block-title:contains("Admin Profile")) .card dt {
+    color: var(--gray-700) !important;
+    font-weight: 500 !important;
+    font-size: 0.9rem !important;
+}
+
+/* Profile information values */
+body:has(.nk-block-title:contains("Admin Profile")) .card dd {
+    color: var(--gray-800) !important;
+    font-weight: 500 !important;
+}
+
+/* User avatar - professional red accent */
+body:has(.nk-block-title:contains("Admin Profile")) .user-avatar.bg-primary-dim,
+body:has(.nk-block-title:contains("Admin Profile")) .user-avatar {
+    background: var(--primary-red) !important;
+    color: white !important;
+    font-weight: 700 !important;
+    border: none !important;
+    font-size: 1.5rem !important;
+}
+
+/* User name and email styling */
+body:has(.nk-block-title:contains("Admin Profile")) .card .title:not(.mb-3) {
+    color: var(--gray-900) !important;
+    font-size: 1.2rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .card .text-soft {
+    color: var(--gray-600) !important;
+    font-size: 0.9rem !important;
+}
+
+/* Badges - professional colors */
+body:has(.nk-block-title:contains("Admin Profile")) .badge.bg-primary,
+body:has(.nk-block-title:contains("Admin Profile")) .badge.badge-dim.bg-primary {
+    background: var(--primary-red) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    border: none !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .badge.bg-success,
+body:has(.nk-block-title:contains("Admin Profile")) .badge.badge-dim.bg-success {
+    background: var(--green-600) !important;
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+/* Quick Stats list styling */
+body:has(.nk-block-title:contains("Admin Profile")) .list-group-item {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--gray-200) !important;
+    padding: 0.75rem 0 !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .list-group-item:last-child {
+    border-bottom: none !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .list-group-item .text-soft {
+    color: var(--gray-700) !important;
+    font-weight: 500 !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .list-group-item .fw-medium {
+    color: var(--gray-800) !important;
+    font-weight: 600 !important;
+}
+
+/* Account Actions buttons - professional styling */
+body:has(.nk-block-title:contains("Admin Profile")) .btn-outline-primary {
+    background: var(--primary-red-light) !important;
+    border: 1px solid var(--primary-red) !important;
+    color: var(--primary-red) !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .btn-outline-primary:hover {
+    background: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: white !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .btn-outline-secondary {
+    background: var(--gray-100) !important;
+    border: 1px solid var(--gray-300) !important;
+    color: var(--gray-600) !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .btn-outline-secondary:hover {
+    background: var(--gray-600) !important;
+    border-color: var(--gray-600) !important;
+    color: white !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .btn-outline-danger {
+    background: var(--primary-red-light) !important;
+    border: 1px solid var(--primary-red) !important;
+    color: var(--primary-red) !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+}
+
+body:has(.nk-block-title:contains("Admin Profile")) .btn-outline-danger:hover {
+    background: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: white !important;
+}
+
+/* Success and Active text colors */
+body:has(.nk-block-title:contains("Admin Profile")) .text-success {
+    color: var(--green-600) !important;
+    font-weight: 600 !important;
+}
+
+/* Code/Username styling */
+body:has(.nk-block-title:contains("Admin Profile")) code {
+    background: var(--gray-100) !important;
+    color: var(--gray-800) !important;
+    border: 1px solid var(--gray-200) !important;
+    padding: 0.2rem 0.4rem !important;
+    border-radius: 4px !important;
+    font-weight: 600 !important;
+}
+
+/* Back button styling */
+body:has(.nk-block-title:contains("Admin Profile")) .btn-outline-secondary.btn-sm {
+    background: var(--gray-100) !important;
+    border: 1px solid var(--gray-300) !important;
+    color: var(--gray-600) !important;
+}
+
+
+/* Back button styling */
+body:has(.nk-block-title:contains("Admin Profile")) .btn-outline-secondary.btn-sm {
+    background: #F8F9FA !important;
+    border: 1px solid #DEE2E6 !important;
+    color: #6C757D !important;
+}
+
+/* ===============================
+   ADDITIONAL PROFESSIONAL THEME ELEMENTS
+   =============================== */
+
+/* Page Title Styling */
+.nk-block-title.page-title {
+    color: var(--gray-900);
+    letter-spacing: -0.025em;
+}
+
+.nk-block-des.text-soft {
+    color: var(--gray-600);
+}
+
+/* Professional Badge Colors */
+.badge.bg-success {
+    background-color: var(--green-600) !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--primary-red) !important;
+}
+
+.badge.bg-info {
+    background-color: var(--blue-600) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--orange-600) !important;
+    color: white !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--primary-red) !important;
+}
+
+/* Link Hover Effects with Red Accent */
+a.link:hover {
+    color: var(--primary-red) !important;
+}
+
+/* Card Title Styling */
+.card-title .title {
+    color: var(--gray-900);
+}
+
+/* ===============================
+   STATUS BADGES - CUSTOMER SITE MATCHING THEME
+   =============================== */
+
+/* Enhanced Status Badges with Better Visibility */
+.badge.bg-success,
+.badge.badge-dot.bg-success {
+    background-color: var(--accent-green) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 4px rgba(56, 142, 60, 0.2) !important;
+}
+
+.badge.bg-warning,
+.badge.badge-dot.bg-warning {
+    background-color: var(--accent-orange) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 4px rgba(245, 124, 0, 0.2) !important;
+}
+
+.badge.bg-danger,
+.badge.badge-dot.bg-danger {
+    background-color: var(--primary-red) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 4px rgba(229, 62, 62, 0.2) !important;
+}
+
+.badge.bg-info,
+.badge.badge-dot.bg-info {
+    background-color: var(--accent-blue) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 4px rgba(25, 118, 210, 0.2) !important;
+}
+
+.badge.bg-primary,
+.badge.badge-dot.bg-primary {
+    background-color: var(--primary-red) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 4px rgba(229, 62, 62, 0.2) !important;
+}
+
+.badge.bg-secondary,
+.badge.badge-dot.bg-secondary {
+    background-color: var(--gray-600) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 4px rgba(117, 117, 117, 0.2) !important;
+}
+
+/* Light variant badges for subtle status indicators */
+.badge.badge-dim.bg-success {
+    background-color: var(--accent-green-light) !important;
+    color: var(--accent-green) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: 1px solid var(--accent-green) !important;
+}
+
+.badge.badge-dim.bg-warning {
+    background-color: var(--accent-orange-light) !important;
+    color: var(--accent-orange) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: 1px solid var(--accent-orange) !important;
+}
+
+.badge.badge-dim.bg-danger {
+    background-color: var(--primary-red-light) !important;
+    color: var(--primary-red) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: 1px solid var(--primary-red) !important;
+}
+
+.badge.badge-dim.bg-info {
+    background-color: var(--accent-blue-light) !important;
+    color: var(--accent-blue) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: 1px solid var(--accent-blue) !important;
+}
+
+.badge.badge-dim.bg-primary {
+    background-color: var(--primary-red-light) !important;
+    color: var(--primary-red) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: 1px solid var(--primary-red) !important;
+}
+
+.badge.badge-dim.bg-secondary {
+    background-color: var(--gray-200) !important;
+    color: var(--gray-600) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: 1px solid var(--gray-400) !important;
+}
+
+/* Light variant for unknown statuses */
+.badge.bg-light {
+    background-color: var(--gray-100) !important;
+    color: var(--gray-700) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: 1px solid var(--gray-300) !important;
+}
+
+.badge.badge-dim.bg-light {
+    background-color: var(--gray-50) !important;
+    color: var(--gray-600) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: 1px solid var(--gray-300) !important;
+}
+
+/* Badge dot styling */
+.badge-dot::before {
+    background-color: currentColor !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    margin-right: 0.5rem !important;
+}
+
+/* Ensure readable text on all badges */
+.badge {
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.5px !important;
+    border-radius: 6px !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 70px !important;
+    text-align: center !important;
+}
+
+/* Hover effects for interactive badges */
+.badge:hover {
+    transform: translateY(-1px) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Special status badges for specific states */
+.badge.status-active {
+    background-color: var(--accent-green) !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(56, 142, 60, 0.2) !important;
+}
+
+.badge.status-inactive {
+    background-color: var(--primary-red) !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(229, 62, 62, 0.2) !important;
+}
+
+.badge.status-published {
+    background-color: var(--accent-green) !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(56, 142, 60, 0.2) !important;
+}
+
+.badge.status-draft {
+    background-color: var(--gray-600) !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(117, 117, 117, 0.2) !important;
+}
+
+.badge.status-pending {
+    background-color: var(--accent-orange) !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(245, 124, 0, 0.2) !important;
+}
+
+/* ===============================
+   DASHLITE SIDEBAR LOGO OVERRIDE
+   =============================== */
+
+/* Normal sidebar logo */
+.nk-sidebar .nk-sidebar-logo .logo-img {
+    max-height: 55px !important;
+    /* increase size */
+    width: 150px;
+}
+
+/* Collapsed sidebar logo */
+.nk-sidebar .nk-sidebar-logo .logo-img-small {
+    max-height: 42px !important;
+    width: auto !important;
+}
+
+/* Optional: give logo breathing space */
+.nk-sidebar-head {
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+/* ===============================
+   FORCE OVERRIDE DASHLITE MENU DEFAULTS - PROFESSIONAL
+   =============================== */
+
+/* FORCE RESET - Remove all possible active states */
+.nk-sidebar .nk-menu .nk-menu-item .nk-menu-link,
+.nk-sidebar .nk-menu .nk-menu-item .nk-menu-link.active,
+.nk-sidebar .nk-menu .nk-menu-item.current-page .nk-menu-link,
+.nk-sidebar .nk-menu .nk-menu-item .nk-menu-link:focus,
+.nk-sidebar .nk-menu .nk-menu-item .nk-menu-link:active,
+.nk-sidebar .nk-menu .nk-menu-item .nk-menu-link:visited {
+    background-color: transparent !important;
+    color: inherit !important;
+}
+
+/* FORCE RESET - Remove all icon highlighting */
+.nk-sidebar .nk-menu .nk-menu-item .nk-menu-icon,
+.nk-sidebar .nk-menu .nk-menu-item.current-page .nk-menu-icon {
+    color: inherit !important;
+}
+
+/* ONLY Django template .active class should work */
+.nk-sidebar .nk-menu .nk-menu-item.active>.nk-menu-link {
+    background-color: var(--primary-red-light) !important;
+    color: var(--primary-red) !important;
+}
+
+.nk-sidebar .nk-menu .nk-menu-item.active>.nk-menu-icon {
+    color: var(--primary-red) !important;
+}
+
+/* Submenu active states */
+.nk-sidebar .nk-menu .nk-menu-sub .nk-menu-item.active>.nk-menu-link {
+    background-color: var(--primary-red-light) !important;
+    color: var(--primary-red) !important;
+}
+
+/* Hover effects only for non-active items */
+.nk-sidebar .nk-menu .nk-menu-item:not(.active):hover>.nk-menu-link {
+    background-color: var(--gray-100) !important;
+    color: var(--gray-900) !important;
+}
+
+.nk-sidebar .nk-menu .nk-menu-item:not(.active):hover>.nk-menu-icon {
+    color: var(--gray-700) !important;
+}
+
+/* Disable any DashLite default current-page highlighting */
+.nk-sidebar .nk-menu .nk-menu-item.current-page:not(.active)>.nk-menu-link {
+    background-color: transparent !important;
+    color: inherit !important;
+}
+
+.nk-sidebar .nk-menu .nk-menu-item.current-page:not(.active)>.nk-menu-icon {
+    color: inherit !important;
+}
+
+/* ===============================
+   DASHBOARD MENU SPECIFIC FIX - PROFESSIONAL
+   =============================== */
+
+/* Force dashboard menu to never be highlighted unless explicitly active */
+.nk-sidebar .nk-menu .nk-menu-item.dashboard-menu:not(.active) .nk-menu-link {
+    background-color: transparent !important;
+    color: inherit !important;
+}
+
+.nk-sidebar .nk-menu .nk-menu-item.dashboard-menu:not(.active) .nk-menu-icon {
+    color: inherit !important;
+}
+
+/* Only highlight dashboard when it has active class */
+.nk-sidebar .nk-menu .nk-menu-item.dashboard-menu.active .nk-menu-link {
+    background-color: var(--primary-red-light) !important;
+    color: var(--primary-red) !important;
+}
+
+.nk-sidebar .nk-menu .nk-menu-item.dashboard-menu.active .nk-menu-icon {
+    color: var(--primary-red) !important;
+}
+
+/* ===============================
+   SUBMENU FUNCTIONALITY - PROFESSIONAL
+   =============================== */
+
+/* Ensure submenus are hidden by default */
+.nk-menu-sub {
+    display: none;
+    padding-left: 0;
+    margin-top: 0.5rem;
+    background-color: var(--gray-50);
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+/* Show submenu when parent has menu-open class or is active */
+.nk-menu-item.has-sub.menu-open .nk-menu-sub {
+    display: block !important;
+}
+
+.nk-menu-item.has-sub.active .nk-menu-sub {
+    display: block !important;
+}
+
+/* Ensure submenu is visible when parent is active on page load */
+.nk-menu-item.has-sub.active.menu-open .nk-menu-sub {
+    display: block !important;
+}
+
+/* Submenu item styling */
+.nk-menu-sub .nk-menu-item {
+    margin: 0;
+}
+
+.nk-menu-sub .nk-menu-item .nk-menu-link {
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    border-radius: 0.25rem;
+    margin: 0.125rem 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.nk-menu-sub .nk-menu-item .nk-menu-link:hover {
+    background-color: var(--primary-red-light) !important;
+    color: var(--primary-red) !important;
+}
+
+.nk-menu-sub .nk-menu-item.active .nk-menu-link {
+    background-color: var(--primary-red-light) !important;
+    color: var(--primary-red) !important;
+}
+
+/* Parent menu item with submenu */
+.nk-menu-item.has-sub>.nk-menu-link {
+    position: relative;
+}
+
+/* Toggle arrow */
+.nk-menu-item.has-sub>.nk-menu-link::after {
+    content: '›';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transition: transform 0.15s ease;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--gray-500);
+}
+
+.nk-menu-item.has-sub.menu-open>.nk-menu-link::after {
+    transform: translateY(-50%) rotate(270deg);
+}
+
+/* Ensure the menu link has relative positioning for arrow placement */
+.nk-menu-item.has-sub>.nk-menu-link {
+    position: relative;
+    padding-right: 2.5rem !important;
+}
+
+/* Ensure menu toggle is clickable */
+.nk-menu-toggle {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ===============================
+   DROPDOWN MENU ALIGNMENT FIX
+   =============================== */
+
+/* Fix dropdown positioning in tables */
+.table .dropdown {
+    position: relative;
+}
+
+.table .dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    z-index: 1050 !important;
+    min-width: 160px;
+    margin: 0.125rem 0 0 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0.375rem;
+}
+
+/* Ensure dropdown menu is properly aligned to the right */
+.table .dropdown-menu-end {
+    right: 0 !important;
+    left: auto !important;
+}
+
+/* Fix dropdown menu items */
+.dropdown-menu .link-list-opt {
+    padding: 0.5rem 0;
+    margin: 0;
+    list-style: none;
+}
+
+.dropdown-menu .link-list-opt li {
+    margin: 0;
+}
+
+.dropdown-menu .link-list-opt li a {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    color: #526484;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu .link-list-opt li a:hover {
+    background-color: #f5f6fa;
+    color: #364a63;
+}
+
+.dropdown-menu .link-list-opt li a.text-danger:hover {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+.dropdown-menu .link-list-opt li a .icon {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+.dropdown-menu .link-list-opt li.divider {
+    height: 1px;
+    background-color: #e5e9f2;
+    margin: 0.25rem 0;
+}
+
+/* Fix dropdown toggle button */
+.btn-trigger {
+    border: none;
+    background: transparent;
+    color: #8094ae;
+    padding: 0.375rem;
+    border-radius: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.btn-trigger:hover {
+    background-color: #f5f6fa;
+    color: #526484;
+}
+
+/* Ensure dropdown works in table overflow */
+.table-responsive {
+    overflow: visible !important;
+}
+
+/* Fix for table container */
+.card .table-responsive {
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+/* Ensure dropdown appears above table content */
+.table tbody tr:hover {
+    position: relative;
+    z-index: 10;
+}
+
+.table .dropdown.show {
+    z-index: 1051;
+}
+
+/* ===============================
+   VARIANT DETAIL PAGE STYLING
+   =============================== */
+
+/* Variant detail page layout */
+.variant-detail {
+    padding: 0;
+}
+
+.variant-detail .nk-block {
+    padding: 1.5rem 0;
+}
+
+.variant-detail .nk-block .row.g-gs {
+    margin: 0 -0.75rem;
+}
+
+.variant-detail .nk-block .row.g-gs>[class*="col-"] {
+    padding: 0 0.75rem;
+}
+
+/* Variant information cards */
+.variant-detail .card {
+    border: 1px solid #e5e9f2;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s ease;
+}
+
+.variant-detail .card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.variant-detail .card-inner {
+    padding: 1.5rem;
+}
+
+/* Header section styling */
+.variant-detail .nk-block-head {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e9f2;
+}
+
+.variant-detail .btn-wrap {
+    gap: 0.5rem;
+}
+
+.variant-detail .btn-wrap .btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Variant options styling */
+.variant-options .card.bg-light {
+    background-color: #f8f9fa !important;
+    border: 1px solid #e9ecef;
+    border-radius: 0.375rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.variant-options .card.bg-light:hover {
+    background-color: #f1f3f4 !important;
+    transform: translateY(-1px);
+}
+
+.variant-options .card-inner {
+    padding: 1rem !important;
+}
+
+.variant-options h6 {
+    color: var(--kafla-text);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.variant-options .text-soft {
+    color: #6c757d;
+    font-size: 0.8rem;
+}
+
+/* Color swatch styling */
+.color-swatch {
+    display: inline-block;
+    border: 2px solid #e5e9f2 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.color-swatch-display {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 2px solid #e5e9f2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.color-swatch-display:hover {
+    transform: scale(1.1);
+}
+
+.option-image-display {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid #e5e9f2;
+    transition: transform 0.2s ease;
+}
+
+.option-image-display:hover {
+    transform: scale(1.1);
+}
+
+/* Badge styling in variant detail */
+.variant-detail .badge.badge-dim {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Quick actions styling */
+.quick-actions {
+    position: sticky;
+    top: 90px;
+}
+
+.quick-actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.quick-actions .btn:hover {
+    transform: translateY(-1px);
+}
+
+.quick-actions .btn .icon {
+    font-size: 1rem;
+}
+
+/* Definition list styling */
+.variant-detail dl.row {
+    margin-bottom: 0;
+}
+
+.variant-detail dl.row dt {
+    font-weight: 600;
+    color: var(--kafla-text);
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.variant-detail dl.row dd {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.variant-detail dl.row dd:last-child {
+    margin-bottom: 0;
+}
+
+/* Code styling */
+.variant-detail code {
+    background-color: var(--coffee-cream);
+    color: var(--coffee-brown-dark);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+}
+
+/* Link styling */
+.variant-detail a.text-primary {
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.variant-detail a.text-primary:hover {
+    text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1199.98px) {
+    .variant-detail .nk-block .row.g-gs>.col-xxl-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+
+    .variant-detail .nk-block .row.g-gs>.col-xxl-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .quick-actions {
+        position: static;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .variant-detail .btn-wrap {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .variant-detail .btn-wrap .btn {
+        justify-content: center;
+    }
+
+    .variant-detail .nk-block-between {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+}
+
+/* Alert styling in variant options */
+.alert.alert-info {
+    background-color: rgba(27, 153, 139, 0.1);
+    border-color: var(--coffee-teal);
+    color: var(--coffee-teal);
+    border-radius: 0.375rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.alert.alert-info .icon {
+    margin-right: 0.5rem;
+    font-size: 1.125rem;
+}
+
+/* Title styling */
+.variant-detail .title {
+    color: var(--coffee-brown-dark);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* ===============================
+   ADMIN PROFILE PAGE STYLING - KAFLA WAY THEME
+   =============================== */
+
+/* Kafla Way Profile Color Palette - Updated */
+.admin-profile {
+    --profile-primary: #613B38;
+    --profile-primary-light: rgba(97, 59, 56, 0.1);
+    --profile-primary-medium: rgba(97, 59, 56, 0.2);
+    --profile-cream: #FFF5E1;
+    --profile-warm-cream: #F5E6D3;
+    --profile-beige: #FAEBD7;
+    --profile-gold: #F4C95D;
+    --profile-light-gold: #FFD166;
+    --profile-text-dark: #2C1810;
+    --profile-text-medium: #4A2F2A;
+    --profile-accent: #E85D3F;
+    padding: 0;
+    background: linear-gradient(135deg, #FFF5E1 0%, #FAEBD7 50%, #F5E6D3 100%);
+    min-height: calc(100vh - 120px);
+    border-radius: 0.75rem;
+    margin: 1rem;
+    box-shadow: 0 8px 30px rgba(97, 59, 56, 0.15);
+}
+
+/* Profile Typography - Kafla Way Style */
+.admin-profile h3,
+.admin-profile h5,
+.admin-profile .title {
+    font-family: 'Lora', Georgia, serif !important;
+    color: var(--profile-primary) !important;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+
+.admin-profile .nk-block-title.page-title {
+    color: var(--profile-primary) !important;
+    font-size: 2.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(97, 59, 56, 0.1);
+}
+
+.admin-profile .text-soft {
+    color: var(--profile-text-medium) !important;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+/* Profile Cards - Kafla Way Aesthetic */
+.admin-profile .card {
+    border: 2px solid rgba(97, 59, 56, 0.1) !important;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 10px 30px rgba(97, 59, 56, 0.12) !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+}
+
+.admin-profile .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--profile-primary) 0%, var(--profile-gold) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.admin-profile .card:hover {
+    box-shadow: 0 15px 45px rgba(97, 59, 56, 0.2) !important;
+    transform: translateY(-4px);
+    border-color: rgba(97, 59, 56, 0.2) !important;
+}
+
+.admin-profile .card:hover::before {
+    opacity: 1;
+}
+
+.admin-profile .card-inner {
+    padding: 2.5rem !important;
+    position: relative;
+}
+
+/* Account Actions Card - Kafla Way Premium Styling */
+.admin-profile .account-actions-card {
+    margin-top: 1.5rem !important;
+    background: linear-gradient(135deg, var(--profile-primary-light) 0%, rgba(244, 201, 93, 0.08) 100%) !important;
+    border: 2px solid var(--profile-primary-medium) !important;
+    position: relative;
+}
+
+.admin-profile .account-actions-card::before {
+    background: linear-gradient(90deg, var(--profile-primary) 0%, var(--profile-gold) 50%, var(--profile-primary) 100%) !important;
+}
+
+.admin-profile .account-actions-card .card-inner {
+    background: linear-gradient(135deg, rgba(255, 245, 225, 0.9) 0%, rgba(250, 235, 215, 0.9) 100%) !important;
+    border-radius: 1rem;
+    border: 1px solid rgba(97, 59, 56, 0.1);
+}
+
+.admin-profile .account-actions-card .title {
+    color: var(--profile-primary) !important;
+    font-weight: 800;
+    margin-bottom: 1.75rem;
+    text-align: center;
+    font-size: 1.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-profile .account-actions-card .d-grid {
+    gap: 1rem !important;
+}
+
+.admin-profile .account-actions-card .btn {
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    border-width: 2px;
+}
+
+.admin-profile .account-actions-card .btn-outline-primary {
+    border-color: var(--profile-primary) !important;
+    color: var(--profile-primary) !important;
+    background: rgba(255, 255, 255, 0.9);
+    font-weight: 700;
+}
+
+.admin-profile .account-actions-card .btn-outline-primary:hover:not(:disabled) {
+    background: var(--profile-primary) !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(97, 59, 56, 0.4);
+}
+
+.admin-profile .account-actions-card .btn-outline-secondary {
+    border-color: var(--profile-text-medium) !important;
+    color: var(--profile-text-medium) !important;
+    background: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+
+.admin-profile .account-actions-card .btn-outline-secondary:hover:not(:disabled) {
+    background: var(--profile-text-medium) !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(74, 47, 42, 0.4);
+}
+
+.admin-profile .account-actions-card .btn-outline-danger {
+    border-color: var(--profile-accent) !important;
+    color: var(--profile-accent) !important;
+    background: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+
+.admin-profile .account-actions-card .btn-outline-danger:hover:not(:disabled) {
+    background: var(--profile-accent) !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(232, 93, 63, 0.4);
+}
+
+.admin-profile .account-actions-card .btn .icon {
+    font-size: 1.125rem;
+    flex-shrink: 0;
+}
+
+.admin-profile .account-actions-card .btn span {
+    flex: 1;
+    text-align: left;
+    margin-left: 0.5rem;
+}
+
+.admin-profile .account-actions-card .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: var(--profile-primary-light) !important;
+    border-color: var(--profile-primary-medium) !important;
+    color: var(--profile-text-medium) !important;
+    transform: none !important;
+}
+
+.admin-profile .account-actions-card hr {
+    margin: 1.25rem 0;
+    border-color: var(--profile-primary-medium) !important;
+    border-width: 2px;
+    border-style: solid;
+    opacity: 0.3;
+}
+
+.admin-profile .account-actions-card small {
+    font-size: 0.85rem;
+    color: var(--profile-text-medium) !important;
+    font-style: italic;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    text-align: center;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* User Avatar - Kafla Way Premium Styling */
+.admin-profile .user-avatar.xl {
+    width: 110px;
+    height: 110px;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 auto 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--profile-primary) 0%, var(--profile-gold) 50%, var(--profile-primary) 100%) !important;
+    color: white !important;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 35px rgba(97, 59, 56, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    font-family: 'Lora', serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-profile .user-avatar.xl::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+
+    50% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+}
+
+/* Profile Center Card Styling */
+.admin-profile .card .card-inner.text-center {
+    background: linear-gradient(135deg, rgba(255, 245, 225, 0.95) 0%, rgba(250, 235, 215, 0.95) 100%) !important;
+    border-radius: 1rem;
+}
+
+.admin-profile .card .card-inner.text-center .title {
+    color: var(--profile-primary) !important;
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.admin-profile .card .card-inner.text-center .text-soft {
+    color: var(--profile-text-medium) !important;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Quick Stats List - Kafla Way Elegant Styling */
+.admin-profile .list-group-flush .list-group-item {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    padding: 1.25rem 0;
+    background: transparent !important;
+    border-color: var(--profile-primary-medium) !important;
+    transition: all 0.3s ease;
+}
+
+.admin-profile .list-group-flush .list-group-item:first-child {
+    border-top: none;
+}
+
+.admin-profile .list-group-flush .list-group-item:last-child {
+    border-bottom: none;
+}
+
+.admin-profile .list-group-flush .list-group-item:hover {
+    background: var(--profile-primary-light) !important;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    border-radius: 0.5rem;
+}
+
+.admin-profile .list-group-flush .list-group-item .text-soft {
+    color: var(--profile-text-medium) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-profile .list-group-flush .list-group-item .fw-medium {
+    color: var(--profile-primary) !important;
+    font-weight: 700;
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+}
+
+/* Profile Information Definition List */
+.admin-profile dl.row dt {
+    font-weight: 700;
+    color: var(--profile-text-medium) !important;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-profile dl.row dd {
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    color: var(--profile-text-dark) !important;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.admin-profile dl.row dd:last-child {
+    margin-bottom: 0;
+}
+
+.admin-profile dl.row dd strong {
+    color: var(--profile-primary) !important;
+    font-weight: 700;
+    font-family: 'Lora', serif;
+}
+
+/* Code styling in profile */
+.admin-profile code {
+    background: linear-gradient(135deg, var(--profile-primary) 0%, var(--profile-gold) 100%) !important;
+    color: white !important;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 2px solid rgba(97, 59, 56, 0.2);
+    font-family: 'Monaco', 'Menlo', monospace;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Badge styling in profile */
+.admin-profile .badge.badge-dim.bg-primary {
+    background: linear-gradient(135deg, var(--profile-primary) 0%, var(--profile-gold) 100%) !important;
+    color: white !important;
+    padding: 0.625rem 1.25rem;
+    font-weight: 700;
+    border-radius: 1.5rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 15px rgba(97, 59, 56, 0.3);
+}
+
+.admin-profile .badge.badge-dim.bg-success {
+    background: linear-gradient(135deg, #2D9B8C 0%, #1B998B 100%) !important;
+    color: white !important;
+    padding: 0.625rem 1.25rem;
+    font-weight: 700;
+    border-radius: 1.5rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 15px rgba(27, 153, 139, 0.3);
+}
+
+.admin-profile .badge.badge-dim.bg-secondary {
+    background: linear-gradient(135deg, var(--profile-text-medium) 0%, var(--profile-text-dark) 100%) !important;
+    color: white !important;
+    padding: 0.625rem 1.25rem;
+    font-weight: 700;
+    border-radius: 1.5rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 15px rgba(74, 47, 42, 0.3);
+}
+
+/* Header styling */
+.admin-profile .nk-block-head {
+    padding: 2.5rem 2.5rem 1.5rem 2.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid var(--profile-primary-medium);
+    background: linear-gradient(135deg, rgba(255, 245, 225, 0.8) 0%, rgba(250, 235, 215, 0.8) 100%);
+    border-radius: 0.75rem 0.75rem 0 0;
+    position: relative;
+}
+
+.admin-profile .nk-block-head::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--profile-primary) 0%, var(--profile-gold) 100%);
+    transition: width 0.4s ease;
+}
+
+.admin-profile .nk-block-head:hover::after {
+    width: 200px;
+}
+
+.admin-profile .btn-outline-secondary.btn-sm {
+    border-color: var(--profile-primary) !important;
+    color: var(--profile-primary) !important;
+    font-weight: 700;
+    padding: 0.625rem 1.25rem;
+    border-width: 2px;
+}
+
+.admin-profile .btn-outline-secondary.btn-sm:hover {
+    background: var(--profile-primary) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(97, 59, 56, 0.3);
+}
+
+/* Responsive adjustments for profile */
+@media (max-width: 1199.98px) {
+    .admin-profile .row.g-gs>.col-xxl-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .admin-profile .row.g-gs>.col-xxl-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .admin-profile {
+        margin: 0.5rem;
+        border-radius: 0.5rem;
+    }
+
+    .admin-profile .nk-block-head {
+        padding: 1.5rem 1.5rem 1rem 1.5rem;
+    }
+
+    .admin-profile .card-inner {
+        padding: 1.5rem !important;
+    }
+
+    .admin-profile .account-actions-card .btn {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .admin-profile .account-actions-card .btn span {
+        text-align: center;
+        margin-left: 0;
+    }
+}
+
+/* ===============================
+   HEADER ADMIN PROFILE ICON STYLING
+   =============================== */
+
+/* Change admin profile icon background color to Kafla Way brown */
+.nk-header .user-dropdown .user-avatar {
+    background-color: #613B38 !important;
+    color: white !important;
+}
+
+.nk-header .user-dropdown .user-avatar em.icon {
+    color: white !important;
+}
+
+/* Dropdown user card avatar styling */
+.dropdown-inner .user-card .user-avatar {
+    background-color: #613B38 !important;
+    color: white !important;
+}
+
+/* Hover effects for the profile icon */
+.nk-header .user-dropdown .user-toggle:hover .user-avatar {
+    background-color: #4A2F2A !important;
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}
+
+/* Ensure consistent styling across all avatar instances */
+.user-avatar.sm {
+    background-color: #613B38 !important;
+    color: white !important;
+    border: 2px solid rgba(97, 59, 56, 0.2);
+}
+
+.user-avatar.sm em {
+    color: white !important;
+}
+
+/* ===============================
+   PROFESSIONAL ADMIN PROFILE COLOR SCHEME
+   =============================== */
+
+/* Professional Color Palette for Admin Profile */
+.admin-profile {
+    --primary-color: #613B38;
+    --primary-hover: #4A2F2A;
+    --secondary-color: #6C757D;
+    --success-color: #28A745;
+    --info-color: #17A2B8;
+    --warning-color: #FFC107;
+    --danger-color: #DC3545;
+    --light-color: #F8F9FA;
+    --dark-color: #343A40;
+}
+
+/* Custom Checkboxes - Professional styling */
+.admin-profile .custom-control-input:checked~.custom-control-label::before {
+    background-color: var(--success-color) !important;
+    border-color: var(--success-color) !important;
+}
+
+.admin-profile .custom-control-input:focus~.custom-control-label::before {
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25) !important;
+}
+
+/* Avatar - Professional gradient */
+.admin-profile .user-avatar.xl {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%) !important;
+    color: white !important;
+    border: 3px solid white;
+    box-shadow: 0 4px 15px rgba(97, 59, 56, 0.2);
+}
+
+/* Primary elements use brand color appropriately */
+.admin-profile .text-primary {
+    color: var(--primary-color) !important;
+}
+
+.admin-profile .btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.admin-profile .btn-primary:hover {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+/* Secondary elements use standard colors */
+.admin-profile .btn-secondary {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+/* Success elements for positive actions */
+.admin-profile .badge.bg-success,
+.admin-profile .text-success {
+    color: var(--success-color) !important;
+}
+
+/* Info elements for informational content */
+.admin-profile .badge.bg-info,
+.admin-profile .text-info {
+    color: var(--info-color) !important;
+}
+
+/* Warning elements */
+.admin-profile .badge.bg-warning,
+.admin-profile .text-warning {
+    color: var(--warning-color) !important;
+    background-color: var(--warning-color) !important;
+}
+
+/* Danger elements */
+.admin-profile .badge.bg-danger,
+.admin-profile .text-danger {
+    color: var(--danger-color) !important;
+}
+
+/* Form controls with professional focus */
+.admin-profile .form-control:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.2rem rgba(97, 59, 56, 0.15) !important;
+}
+
+/* Links with appropriate colors */
+.admin-profile a.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.admin-profile a.text-primary:hover {
+    color: var(--primary-hover) !important;
+}
+
+/* Professional badge styling */
+.admin-profile .badge.badge-dim.bg-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%) !important;
+    color: white !important;
+}
+
+.admin-profile .badge.badge-dim.bg-success {
+    background-color: var(--success-color) !important;
+    color: white !important;
+}
+
+.admin-profile .badge.badge-dim.bg-secondary {
+    background-color: var(--secondary-color) !important;
+    color: white !important;
+}
+
+/* Outline buttons with proper colors */
+.admin-profile .btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.admin-profile .btn-outline-primary:hover {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+.admin-profile .btn-outline-success {
+    color: var(--success-color) !important;
+    border-color: var(--success-color) !important;
+}
+
+.admin-profile .btn-outline-success:hover {
+    background-color: var(--success-color) !important;
+    color: white !important;
+}
+
+/* Professional card accents */
+.admin-profile .card::before {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--success-color) 100%) !important;
+}
+
+/* ===============================
+   STANDARDIZED STATISTICS CARDS - COMPACT & UNIFORM
+   =============================== */
+
+/* Compact Statistics Cards - Applied to All Listing Pages */
+.stats-card {
+    height: 85px !important;
+    min-height: 85px !important;
+    max-height: 85px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: all 0.3s ease;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+.stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Compact Card Inner Styling - Perfect Alignment */
+.stats-card .card-inner {
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.75rem 1rem !important;
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Perfect Content Alignment */
+.stats-card .d-flex {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+}
+
+/* Left Content Area - Text */
+.stats-card .d-flex>div:first-child {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    min-width: 0 !important;
+}
+
+/* Right Content Area - Icon */
+.stats-card .d-flex>div:last-child {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+}
+
+/* Compact Text Styling - Perfect Alignment */
+.stats-card .subtitle,
+.stats-card h6 {
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin: 0 0 0.125rem 0 !important;
+    opacity: 0.85 !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.stats-card .amount,
+.stats-card .fs-2 {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Compact Icon Styling - Perfect Alignment */
+.stats-card .icon,
+.stats-card em.icon {
+    font-size: 1.25rem !important;
+    opacity: 0.6 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Text Color Consistency */
+.stats-card .text-white.opacity-50,
+.stats-card .text-white.opacity-75 {
+    opacity: 0.6 !important;
+}
+
+/* Remove conflicting padding */
+.stats-card .py-3,
+.stats-card .px-3 {
+    padding: 0.75rem 1rem !important;
+}
+
+.stats-card .pt-3 {
+    padding-top: 0.75rem !important;
+}
+
+/* Ensure proper spacing */
+.stats-card .me-1 {
+    margin-right: 0 !important;
+}
+
+.stats-card .me-n1 {
+    margin-right: 0 !important;
+}
+
+/* Professional Card Backgrounds - Compact Version */
+.stats-card.bg-professional-primary {
+    background: var(--gradient-primary) !important;
+    color: white !important;
+}
+
+.stats-card.bg-professional-secondary {
+    background: var(--gradient-secondary) !important;
+    color: white !important;
+}
+
+.stats-card.bg-professional-success {
+    background: var(--gradient-success) !important;
+    color: white !important;
+}
+
+.stats-card.bg-professional-warning {
+    background: var(--gradient-warning) !important;
+    color: white !important;
+}
+
+.stats-card.bg-professional-info {
+    background: var(--gradient-info) !important;
+    color: white !important;
+}
+
+.stats-card.bg-professional-danger {
+    background: var(--gradient-danger) !important;
+    color: white !important;
+}
+
+/* Legacy coffee theme cards - compact version */
+.stats-card.bg-coffee-brown {
+    background: var(--gradient-primary) !important;
+    color: white !important;
+}
+
+.stats-card.bg-coffee-orange {
+    background: var(--gradient-secondary) !important;
+    color: white !important;
+}
+
+.stats-card.bg-coffee-yellow {
+    background: var(--gradient-success) !important;
+    color: white !important;
+}
+
+.stats-card.bg-coffee-dark {
+    background: var(--gradient-warning) !important;
+    color: white !important;
+}
+
+/* Responsive adjustments for compact cards - Perfect Alignment */
+@media (max-width: 575.98px) {
+    .stats-card {
+        height: 75px !important;
+        min-height: 75px !important;
+        max-height: 75px !important;
+    }
+
+    .stats-card .card-inner {
+        padding: 0.5rem 0.75rem !important;
+    }
+
+    .stats-card .amount,
+    .stats-card .fs-2 {
+        font-size: 1.25rem !important;
+    }
+
+    .stats-card .subtitle,
+    .stats-card h6 {
+        font-size: 0.6rem !important;
+    }
+
+    .stats-card .icon,
+    .stats-card em.icon {
+        font-size: 1.1rem !important;
+    }
+
+    .stats-card .d-flex>div:last-child {
+        width: 2rem !important;
+        height: 2rem !important;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .stats-card {
+        height: 80px !important;
+        min-height: 80px !important;
+        max-height: 80px !important;
+    }
+
+    .stats-card .card-inner {
+        padding: 0.625rem 0.875rem !important;
+    }
+
+    .stats-card .amount,
+    .stats-card .fs-2 {
+        font-size: 1.375rem !important;
+    }
+}
+
+/* Ensure cards maintain equal height in each row */
+.row.g-3,
+.row.g-gs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.row.g-3>[class*="col-"],
+.row.g-gs>[class*="col-"] {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-card {
+    flex: 1;
+}
+
+/* Override any existing card heights - Perfect Alignment */
+.card.h-100.bg-coffee-brown,
+.card.h-100.bg-coffee-orange,
+.card.h-100.bg-coffee-yellow,
+.card.h-100.bg-coffee-dark,
+.card.h-100.bg-professional-primary,
+.card.h-100.bg-professional-secondary,
+.card.h-100.bg-professional-success,
+.card.h-100.bg-professional-warning {
+    height: 85px !important;
+    min-height: 85px !important;
+    max-height: 85px !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Specific fixes for dashboard cards - Perfect Alignment */
+.nk-cmwg,
+.nk-cmwg1 {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    flex: 1 !important;
+}
+
+.nk-cmwg .card-inner,
+.nk-cmwg1 .card-inner {
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.75rem 1rem !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Perfect alignment for dashboard card content */
+.nk-cmwg .d-flex,
+.nk-cmwg1 .d-flex {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+}
+
+.nk-cmwg .flex-item,
+.nk-cmwg1 .flex-item {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    min-width: 0 !important;
+}
+
+.nk-cmwg .card-tools,
+.nk-cmwg1 .card-tools {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+}
+
+/* Remove any conflicting padding/margin - Perfect Alignment */
+.stats-card .pt-3 {
+    padding-top: 0.75rem !important;
+}
+
+.stats-card .me-1 {
+    margin-right: 0 !important;
+}
+
+.stats-card .me-n1 {
+    margin-right: 0 !important;
+}
+
+.stats-card .mb-1 {
+    margin-bottom: 0.125rem !important;
+}
+
+/* Ensure text stays readable on compact cards */
+.stats-card .text-white {
+    color: white !important;
+}
+
+.stats-card .fw-bold {
+    font-weight: 700 !important;
+}
+
+/* Perfect alignment for dashboard index cards */
+.stats-card .fs-24px {
+    font-size: 1.25rem !important;
+}
+
+/* Ensure consistent text wrapping */
+.stats-card .text-white.d-flex.flex-wrap {
+    display: flex !important;
+    align-items: baseline !important;
+    flex-wrap: nowrap !important;
+    gap: 0.25rem !important;
+}
+
+/* ===============================
+   FORCE PROFESSIONAL COLORS - HIGH SPECIFICITY
+   =============================== */
+
+/* Force professional colors with higher specificity */
+.nk-content .card.bg-professional-primary,
+.nk-content .card.bg-professional-primary.h-100 {
+    background: var(--gradient-primary) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.nk-content .card.bg-professional-secondary,
+.nk-content .card.bg-professional-secondary.h-100 {
+    background: var(--gradient-secondary) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.nk-content .card.bg-professional-success,
+.nk-content .card.bg-professional-success.h-100 {
+    background: var(--gradient-success) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.nk-content .card.bg-professional-warning,
+.nk-content .card.bg-professional-warning.h-100 {
+    background: var(--gradient-warning) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.nk-content .card.bg-professional-info,
+.nk-content .card.bg-professional-info.h-100 {
+    background: var(--gradient-info) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.nk-content .card.bg-professional-danger,
+.nk-content .card.bg-professional-danger.h-100 {
+    background: var(--gradient-danger) !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Ensure text remains white on professional cards */
+.card.bg-professional-primary .text-white,
+.card.bg-professional-secondary .text-white,
+.card.bg-professional-success .text-white,
+.card.bg-professional-warning .text-white,
+.card.bg-professional-info .text-white,
+.card.bg-professional-danger .text-white {
+    color: white !important;
+}
+
+/* Ensure icons remain white on professional cards */
+.card.bg-professional-primary .icon,
+.card.bg-professional-secondary .icon,
+.card.bg-professional-success .icon,
+.card.bg-professional-warning .icon,
+.card.bg-professional-info .icon,
+.card.bg-professional-danger .icon {
+    color: white !important;
+}
+
+/* Force hover effects */
+.card.bg-professional-primary:hover,
+.card.bg-professional-secondary:hover,
+.card.bg-professional-success:hover,
+.card.bg-professional-warning:hover,
+.card.bg-professional-info:hover,
+.card.bg-professional-danger:hover {
+    transform: translateY(-2px) !important;
+    transition: transform 0.3s ease !important;
+}
+
+/* ===============================
+   PAGINATION STYLING - PROFESSIONAL
+   =============================== */
+
+/* Professional Pagination Styling */
+.pagination {
+    margin: 0;
+    padding: 0;
+}
+
+.pagination .page-item {
+    margin: 0 2px;
+}
+
+.pagination .page-link {
+    border: 1px solid var(--gray-300);
+    color: var(--gray-600);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--primary-red-light);
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(229, 62, 62, 0.2);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(229, 62, 62, 0.3);
+}
+
+.pagination .page-item.disabled .page-link {
+    color: var(--gray-400);
+    background-color: var(--gray-100);
+    border-color: var(--gray-200);
+    cursor: not-allowed;
+}
+
+.pagination .page-item.disabled .page-link:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Pagination Info Styling */
+.pagination-info {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    font-weight: 500;
+}
+
+/* Pagination Container */
+.nk-block .card.card-bordered {
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-top: 1.5rem;
+}
+
+.nk-block .card.card-bordered .card-inner {
+    padding: 1.25rem 1.5rem;
+}
+
+/* Responsive Pagination */
+@media (max-width: 767.98px) {
+    .pagination-info {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .pagination .page-link {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .nk-block .card.card-bordered .card-inner {
+        padding: 1rem;
+    }
+
+    .nk-block .card.card-bordered .d-flex {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* Hide some pagination numbers on small screens */
+@media (max-width: 575.98px) {
+    .pagination .page-item:not(.active):not(:first-child):not(:last-child):not(:nth-child(2)):not(:nth-last-child(2)) {
+        display: none;
+    }
+}
+
+/* Customer Site Matching Theme - Version 5.1 - Updated: 2024-12-26 */
+/* Compact standardized statistics cards with perfect alignment across all listing pages */
+
+/* ===============================
+   CACHE BUSTING - VERSION 5.2
+   =============================== */
+
+/* Customer Site Matching Theme - Version 5.2 - Updated: 2024-12-26 */
+/* Compact standardized statistics cards with perfect alignment and professional pagination */
+
+/* Custom sidebar matching button */
+.btn-sidebar-teal {
+    background-color: #107468 !important;
+    border-color: #107468 !important;
+    color: #ffffff !important;
+}
+
+.btn-sidebar-teal:hover,
+.btn-sidebar-teal:focus,
+.btn-sidebar-teal:active {
+    background-color: #0d5e54 !important;
+    border-color: #0d5e54 !important;
+    color: #ffffff !important;
+}
+
+/* Square Avatar with Rounded Edges */
+.user-avatar.sq-avatar {
+    border-radius: 12px !important;
+}
+
+.user-avatar.sq-avatar img {
+    border-radius: 12px !important;
+}

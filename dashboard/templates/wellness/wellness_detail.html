@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Wellness Report: {{ target_user.get_full_name }} | orca{% endblock %}
+
+{% block extra_css %}
+<style>
+    .score-badge {
+        font-size: 2rem;
+        font-weight: 700;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+    }
+
+    .dimension-card {
+        transition: transform 0.2s;
+    }
+
+    .dimension-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .chart-box img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .orca-card-header {
+        background: #107468;
+        color: white;
+        border-bottom: none;
+    }
+
+    .orca-card-header .title {
+        color: white !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <nav>
+                <ul class="breadcrumb breadcrumb-arrow">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard:wellness_score_list' %}">Wellness Scores</a>
+                    </li>
+                    <li class="breadcrumb-item active">{{ target_user.get_full_name }}</li>
+                </ul>
+            </nav>
+            <h3 class="nk-block-title page-title">Financial Wellness Report</h3>
+            <div class="nk-block-des text-soft">
+                <p>Detailed analysis for {{ target_user.email }}</p>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <div class="toggle-wrap nk-block-tools-toggle">
+                <a href="#" class="btn btn-icon btn-trigger toggle-expand me-n1" data-target="pageMenu"><em
+                        class="icon ni ni-menu-alt-r"></em></a>
+                <div class="toggle-expand-content" data-target="pageMenu">
+                    <ul class="nk-block-tools g-3">
+                        <li>
+                            <a href="{% url 'dashboard:wellness_report_pdf' user_id_hash %}?view=true" target="_blank"
+                                class="btn btn-white btn-outline-light">
+                                <em class="icon ni ni-eye"></em><span>View PDF</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'dashboard:wellness_report_pdf' user_id_hash %}"
+                                class="btn btn-white btn-outline-light">
+                                <em class="icon ni ni-download-cloud"></em><span>Download PDF</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="row g-gs">
+        <!-- Overview Card -->
+        <div class="col-lg-4">
+            <div class="card card-bordered h-100">
+                <div class="card-inner">
+                    <div class="user-card">
+                        <div class="user-avatar bg-light sq lg">
+                            {% if target_user.profile.profile_image %}
+                            <img src="{{ target_user.profile.profile_image.url }}" alt="{{ target_user.get_full_name }}"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                            {% else %}
+                            <em class="icon ni ni-user-alt text-secondary"></em>
+                            {% endif %}
+                        </div>
+                        <div class="user-info">
+                            <span class="lead-text">{{ target_user.get_full_name }}</span>
+                            <span class="sub-text">{{ target_user.email }}</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <span class="sub-text mb-2">Overall Wellness Score</span>
+                        <div
+                            class="score-badge {% if report.score_breakdown.total_score >= 800 %}bg-success-dim text-success{% elif report.score_breakdown.total_score >= 500 %}bg-warning-dim text-warning{% else %}bg-danger-dim text-danger{% endif %} border">
+                            {{ report.score_breakdown.total_score }} <small>/ 999</small>
+                        </div>
+                        <div
+                            class="badge badge-pill mt-3 {% if report.score_breakdown.total_score >= 800 %}bg-success{% elif report.score_breakdown.total_score >= 500 %}bg-warning{% else %}bg-danger{% endif %}">
+                            {{ report.score_breakdown.rating }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h6 class="overline-title-alt mb-2">Profile Snapshot</h6>
+                        <ul class="data-list is-compact">
+                            <li class="data-item">
+                                <div class="data-label">Archetype</div>
+                                <div class="data-value">{{ report.profile_summary.archetype }}</div>
+                            </li>
+                            <li class="data-item">
+                                <div class="data-label">Completed At</div>
+                                <div class="data-value">{{ report.completed_at|date:"M d, Y H:i" }}</div>
+                            </li>
+                            <li class="data-item">
+                                <div class="data-label">Employment</div>
+                                <div class="data-value">
+                                    {{report.profile_summary.user_profile.employment_type|default:"-" }}</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Card -->
+        <div class="col-lg-8">
+            <div class="card card-bordered h-100">
+                <div class="card-inner">
+                    <div class="card-title-group align-start mb-4">
+                        <div class="card-title">
+                            <h6 class="title">Visual Financial Breakdown</h6>
+                            <p>Comparison between ideal and current estimated spending.</p>
+                        </div>
+                    </div>
+                    <div class="row g-4 text-center">
+                        <div class="col-sm-6">
+                            <div class="chart-box">
+                                <h6 class="overline-title">Recommended Split</h6>
+                                <img src="data:image/png;base64,{{ report.ideal_chart }}" alt="Ideal Split">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="chart-box">
+                                <h6 class="overline-title">User's Estimated Split</h6>
+                                <img src="data:image/png;base64,{{ report.user_chart }}" alt="User Split">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dimensions Breakdown -->
+        <div class="col-12">
+            <div class="card card-bordered">
+                <div class="card-header orca-card-header">
+                    <h5 class="title mb-0">Financial Dimension Performance</h5>
+                </div>
+                <div class="card-inner">
+                    <div class="row g-gs">
+                        {% for comp in report.score_breakdown.dimensions %}
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card card-bordered dimension-card bg-light">
+                                <div class="card-inner">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h6 class="mb-0 text-capitalize">{{ comp.dimension }}</h6>
+                                        <span
+                                            class="badge badge-pill {% if comp.score >= 7 %}bg-success{% elif comp.score >= 4 %}bg-warning{% else %}bg-danger{% endif %} text-white">
+                                            {{ comp.score }}/10
+                                        </span>
+                                    </div>
+                                    <p class="small text-soft mb-0">{{ comp.insight|truncatechars:80 }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations & Action Plan -->
+        <div class="col-lg-6">
+            <div class="card card-bordered h-100">
+                <div class="card-inner">
+                    <div class="card-title-group mb-3">
+                        <div class="card-title">
+                            <h6 class="title">Personalized Recommendations</h6>
+                        </div>
+                    </div>
+                    {% if report.recommendations %}
+                    <ul class="list list-step">
+                        {% for rec in report.recommendations %}
+                        <li class="list-step-item">
+                            <div class="list-step-main">
+                                <h6 class="title">{{ rec.area }}</h6>
+                                <p>{{ rec.message }}</p>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-soft">No recommendations available for this score level.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card card-bordered h-100">
+                <div class="card-inner">
+                    <div class="card-title-group mb-3">
+                        <div class="card-title">
+                            <h6 class="title">Prioritized Action Plan</h6>
+                        </div>
+                    </div>
+                    <div class="nk-tb-list nk-tb-ulist is-compact border rounded">
+                        <div class="nk-tb-item nk-tb-head bg-light">
+                            <div class="nk-tb-col"><span class="sub-text">Action</span></div>
+                            <div class="nk-tb-col text-end"><span class="sub-text">Priority</span></div>
+                        </div>
+                        {% for action in report.action_plan %}
+                        <div class="nk-tb-item">
+                            <div class="nk-tb-col">
+                                <span class="small font-weight-bold">{{ action.step }}</span>
+                                <div class="text-soft smaller">{{ action.action }}</div>
+                            </div>
+                            <div class="nk-tb-col text-end">
+                                <span
+                                    class="badge badge-dim {% if 'Immediately' in action.timeline or 'Next month' in action.timeline %}bg-danger{% else %}bg-info{% endif %} smaller">
+                                    {{ action.timeline }}
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

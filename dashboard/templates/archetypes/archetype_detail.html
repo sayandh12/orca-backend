@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ archetype.name }} | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Archetype Details</h3>
+            <div class="nk-block-des text-soft">
+                <ul class="list-inline">
+                    <li>Name: <span class="text-base">{{ archetype.name }}</span></li>
+                    <li>Status:
+                        {% if archetype.is_active %}
+                        <span class="text-success">Active</span>
+                        {% else %}
+                        <span class="text-danger">Inactive</span>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <div class="toggle-wrap nk-block-tools-toggle">
+                <a href="#" class="btn btn-icon btn-trigger toggle-expand me-n1" data-target="pageMenu"><em
+                        class="icon ni ni-more-v"></em></a>
+                <div class="toggle-expand-content" data-content="pageMenu">
+                    <ul class="nk-block-tools g-3">
+                        <li>
+                            <a href="{% url 'dashboard:archetype_list' %}" class="btn btn-outline-light"><em
+                                    class="icon ni ni-arrow-left"></em><span>Back to Archetypes</span></a>
+                        </li>
+                        <li>
+                            <a href="{% url 'dashboard:archetype_update' archetype.pk %}" class="btn btn-primary"><em
+                                    class="icon ni ni-edit"></em><span>Edit Archetype</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <div class="row g-4">
+                <div class="col-lg-2">
+                    {% if archetype.archetype_image %}
+                    <div class="user-avatar sq-avatar bg-primary" style="width: 100px; height: 100px;">
+                        <img src="{{ archetype.archetype_image.url }}" alt=""
+                            style="width: 100%; height: 100%; object-fit: cover;"onerror="this.onerror=null;this.parentNode.innerHTML='<span class=\'fs-1\'>{{ archetype.name|slice:':2'|upper|escapejs }}</span>';">
+                    </div>
+                    {% else %}
+                    <div class="user-avatar sq-avatar bg-primary" style="width: 100px; height: 100px;">
+                        <span class="fs-1">{{ archetype.name|slice:":2"|upper }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-lg-10">
+                    <h5 class="title">{{ archetype.name }}</h5>
+                    <p>{{ archetype.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dimension Expectations Section -->
+    <div class="nk-block-head nk-block-head-sm mt-4">
+        <div class="nk-block-between">
+            <div class="nk-block-head-content">
+                <h5 class="nk-block-title title">Dimension Expectations</h5>
+                <p>Define expected scores for each financial dimension for this archetype.</p>
+            </div>
+            <div class="nk-block-head-content">
+                <a href="{% url 'dashboard:manage_expectations' archetype.pk %}" class="btn btn-sm btn-secondary">
+                    <em class="icon ni ni-layers"></em><span>Manage Expectations</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-bordered">
+        <div class="card-inner-group">
+            <div class="card-inner p-0">
+                <div class="nk-tb-list nk-tb-ulist">
+                    <div class="nk-tb-item nk-tb-head">
+                        <div class="nk-tb-col"><span class="sub-text">Dimension</span></div>
+                        <div class="nk-tb-col"><span class="sub-text">Expected Score</span></div>
+                        <div class="nk-tb-col"><span class="sub-text">Weight</span></div>
+                        <div class="nk-tb-col nk-tb-col-tools text-end">
+                            <span class="sub-text">Actions</span>
+                        </div>
+                    </div>
+
+                    {% for expectation in expectations %}
+                    <div class="nk-tb-item">
+                        <div class="nk-tb-col">
+                            <span class="tb-lead">{{ expectation.dimension }}</span>
+                        </div>
+                        <div class="nk-tb-col">
+                            <span class="tb-lead">{{ expectation.expected_score }}%</span>
+                        </div>
+                        <div class="nk-tb-col">
+                            <span class="tb-sub">{{ expectation.weight }}</span>
+                        </div>
+                        <div class="nk-tb-col nk-tb-col-tools">
+                            <ul class="nk-tb-actions gx-1">
+                                <li>
+                                    <div class="drodown">
+                                        <a href="#" class="dropdown-toggle btn btn-icon btn-trigger"
+                                            data-bs-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <ul class="link-list-opt no-bdr">
+                                                <li><a href="{% url 'dashboard:expectation_update' expectation.pk %}"><em
+                                                            class="icon ni ni-edit"></em><span>Edit</span></a></li>
+                                                <li><a href="{% url 'dashboard:expectation_delete' expectation.pk %}"><em
+                                                            class="icon ni ni-trash"></em><span>Delete</span></a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="nk-tb-item">
+                        <div class="nk-tb-col text-center" colspan="4">
+                            <span class="sub-text">No expectations defined yet.</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

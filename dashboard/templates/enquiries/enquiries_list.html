@@ -1,0 +1,1147 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Enquiries | Orca{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dropdown-fix.css' %}">
+<style>
+    /* Statistics Cards Styling */
+    .stats-card {
+        transition: all 0.3s ease;
+        border: none !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    }
+
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    }
+
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    }
+
+    .bg-gradient-warning {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    }
+
+    .bg-gradient-purple {
+        background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%) !important;
+    }
+
+    /* Card Content Styling */
+    .stats-card .card-inner {
+        padding: 1.5rem;
+    }
+
+    .stats-card .subtitle {
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0;
+    }
+
+    .stats-card .amount {
+        font-size: 2.5rem;
+        line-height: 1.2;
+    }
+
+    .stats-card .invest-data {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stats-card .invest-data .title {
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .stats-card .card-hint {
+        cursor: help;
+        font-size: 1rem;
+    }
+
+    /* Professional Table Styling */
+    .table-enquiries {
+        border-collapse: separate;
+        border-spacing: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        width: 100% !important;
+    }
+
+    .table-enquiries thead th {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .table-enquiries tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .table-enquiries tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table-enquiries tbody td {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 0;
+    }
+
+    /* Allow text wrapping for subject column */
+    .table-enquiries tbody td:nth-child(2) {
+        white-space: normal;
+        word-wrap: break-word;
+    }
+
+    /* Table Container Styling */
+    .nk-tb-list {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* DataTables Wrapper Styling */
+    .table-container {
+        overflow-x: auto;
+        width: 100%;
+    }
+
+    .table-container .table-responsive {
+        overflow-x: auto !important;
+    }
+
+    /* Card Inner Styling */
+    .card-inner {
+        overflow-x: auto;
+    }
+
+    /* Ensure table fits within container */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+
+    /* Prevent table from breaking container */
+    .card-inner {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    /* DataTables specific fixes */
+    .table-container .table-scroll {
+        overflow-x: auto;
+    }
+
+    .table-container .table-scroll-body {
+        overflow-x: auto;
+        max-width: 100%;
+    }
+
+    /* Action Button Styling */
+    .btn-outline-primary {
+        border-color: #007bff;
+        color: #007bff;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-outline-danger {
+        border-color: #dc3545;
+        color: #dc3545;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    /* Card Container Styling */
+    .card-bordered {
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .stats-card .card-hint {
+        cursor: help;
+        font-size: 1rem;
+    }
+
+    /* Search Input Styling */
+    #card-search:focus {
+        border-color: #6366f1 !important;
+        box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25) !important;
+    }
+
+    .search-wrap {
+        transition: all 0.3s ease;
+    }
+
+    /* Table Row Hover Effect */
+    #enquiriesTable tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    #enquiriesTable tbody tr:hover {
+        background-color: rgba(99, 102, 241, 0.05);
+    }
+
+    /* Message Preview Styling */
+    .message-preview {
+        font-size: 0.85rem;
+        color: #8094ae;
+        display: block;
+        margin-top: 0.25rem;
+    }
+
+    /* Dropdown Menu Styling - Simplified and Working */
+    .dropdown-menu {
+        min-width: 180px;
+        padding: 8px 0;
+        margin: 2px 0 0;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+        z-index: 1000;
+        background-color: #fff;
+        background-clip: padding-box;
+    }
+
+    .dropdown-menu .dropdown-item {
+        display: block;
+        width: 100%;
+        padding: 8px 16px;
+        clear: both;
+        font-weight: 400;
+        color: #212529;
+        text-align: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+        background-color: transparent;
+        border: 0;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .dropdown-menu .dropdown-item:hover,
+    .dropdown-menu .dropdown-item:focus {
+        color: #1e2125;
+        background-color: #f8f9fa;
+    }
+
+    .dropdown-menu .dropdown-item em {
+        margin-right: 8px;
+        width: 16px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .dropdown-divider {
+        height: 0;
+        margin: 8px 0;
+        overflow: hidden;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .dropdown-item.text-primary {
+        color: #0d6efd !important;
+    }
+
+    .dropdown-item.text-success {
+        color: #198754 !important;
+    }
+
+    .dropdown-item.text-danger {
+        color: #dc3545 !important;
+    }
+
+    /* Remove the complex styling that might be causing issues */
+    .dropdown-menu .link-list-opt {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .dropdown-menu .link-list-opt li {
+        padding: 0;
+        margin: 0;
+    }
+
+    .dropdown-menu .link-list-opt li a {
+        display: block;
+        padding: 8px 16px;
+        color: #212529;
+        text-decoration: none;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .dropdown-menu .link-list-opt li a:hover {
+        background-color: #f8f9fa;
+        color: #1e2125;
+    }
+
+    .dropdown-menu .link-list-opt li a em {
+        margin-right: 8px;
+        width: 16px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .dropdown-menu .link-list-opt li.divider {
+        height: 0;
+        margin: 8px 0;
+        overflow: hidden;
+        border-top: 1px solid #e9ecef;
+    }
+
+    /* Dropdown Toggle Button */
+    .btn-trigger {
+        background: transparent;
+        border: none;
+        padding: 6px;
+        color: #6c757d;
+        cursor: pointer;
+        border-radius: 4px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-trigger:hover {
+        color: #495057;
+        background-color: #f8f9fa;
+    }
+
+    .btn-trigger:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25);
+    }
+
+    .btn-trigger em {
+        font-size: 16px;
+    }
+
+    /* Ensure dropdown positioning */
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 1000;
+        /* display: none; */
+        float: left;
+        min-width: 10rem;
+        padding: 0.5rem 0;
+        margin: 0.125rem 0 0;
+        font-size: 0.875rem;
+        color: #212529;
+        text-align: left;
+        list-style: none;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 0.375rem;
+    }
+
+    /* .dropdown-menu.show {
+        display: block;
+    } */
+
+    .dropdown-menu-end {
+        right: 0;
+        left: auto;
+    }
+
+    /* Clickable Enquiry Name Links */
+    .enquiry-name-link {
+        transition: all 0.2s ease;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+        display: inline-block;
+    }
+
+    .enquiry-name-link:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        color: #6366f1 !important;
+        text-decoration: none !important;
+    }
+
+    /* Ensure table behaves properly */
+    #enquiriesTable {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    /* Column width control */
+    #enquiriesTable th:nth-child(1),
+    #enquiriesTable td:nth-child(1) {
+        width: 50px;
+        /* NO */
+    }
+
+    #enquiriesTable th:nth-child(2),
+    #enquiriesTable td:nth-child(2) {
+        width: 220px;
+        /* NAME */
+    }
+
+    #enquiriesTable th:nth-child(3),
+    #enquiriesTable td:nth-child(3) {
+        width: 260px;
+        /* EMAIL */
+    }
+
+    #enquiriesTable th:nth-child(4),
+    #enquiriesTable td:nth-child(4) {
+        width: 120px;
+        /* PHONE */
+        white-space: nowrap;
+    }
+
+    #enquiriesTable th:nth-child(5),
+    #enquiriesTable td:nth-child(5) {
+        width: 140px;
+        /* ENQUIRY TYPE */
+    }
+
+    #enquiriesTable th:nth-child(6),
+    #enquiriesTable td:nth-child(6) {
+        width: 120px;
+        /* STATUS */
+    }
+
+    /* Prevent text overflow breaking layout */
+    #enquiriesTable td {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+    /* ===============================
+   STATS CARD – CROCO TILE STYLE
+   =============================== */
+
+    .stats-card .card-inner {
+        padding: 1.25rem !important;
+    }
+
+    /* Main layout */
+    .stats-card .card-inner>.d-flex {
+        display: flex !important;
+        align-items: flex-start !important;
+        /* allows icon to go slightly up */
+        justify-content: space-between !important;
+        width: 100%;
+    }
+
+    /* Text block (left) */
+    .stats-card .card-inner>.d-flex>div:first-child {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        padding-left: 4px;
+        /* subtle left shift */
+    }
+
+    /* Icon block (right) */
+    .stats-card .card-inner>.d-flex>div:last-child {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: -4px;
+        /* 🔼 slightly higher */
+    }
+
+    /* Icon itself */
+    .stats-card .icon {
+        font-size: 1.3rem !important;
+        color: #fff !important;
+    }
+
+    /* Mobile fine-tuning */
+    @media (max-width: 768px) {
+        .stats-card .amount {
+            font-size: 1.25rem !important;
+        }
+
+        .stats-card .subtitle {
+            font-size: 0.7rem !important;
+        }
+
+        .stats-card .card-inner>.d-flex>div:last-child {
+            width: 36px;
+            height: 36px;
+            margin-top: -6px;
+        }
+
+        .stats-card .icon {
+            font-size: 1.1rem !important;
+        }
+
+
+        /* Force full width layout */
+        .stats-card .card-inner>.d-flex {
+            width: 100% !important;
+        }
+
+        /* Text stays LEFT */
+        .stats-card .card-inner>.d-flex>div:first-child {
+            margin-right: auto !important;
+        }
+
+        /* Icon stays RIGHT */
+        .stats-card .card-inner>.d-flex>div:last-child {
+            margin-left: auto !important;
+            /* 🔑 KEY FIX */
+            margin-top: -46px !important;
+            /* slightly up */
+        }
+    }
+
+    /* Mobile view: show only NO, NAME, EMAIL, STATUS */
+    @media (max-width: 1280px) {
+
+        /* Hide PHONE column */
+        #enquiriesTable th:nth-child(4),
+        #enquiriesTable td:nth-child(4) {
+            display: none;
+        }
+
+        /* Hide ENQUIRY TYPE column */
+        #enquiriesTable th:nth-child(5),
+        #enquiriesTable td:nth-child(5) {
+            display: none;
+        }
+
+        /* Adjust remaining column widths */
+        #enquiriesTable th:nth-child(1),
+        #enquiriesTable td:nth-child(1),
+        #enquiriesTable th:nth-child(2),
+        #enquiriesTable td:nth-child(2),
+        #enquiriesTable th:nth-child(3),
+        #enquiriesTable td:nth-child(3),
+        #enquiriesTable th:nth-child(6),
+        #enquiriesTable td:nth-child(6) {
+            width: auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        /* Let table shrink naturally */
+        #enquiriesTable {
+            table-layout: auto !important;
+        }
+
+        /* Reduce font size */
+        #enquiriesTable th,
+        #enquiriesTable td {
+            font-size: 0.75rem !important;
+            padding: 8px 10px !important;
+        }
+
+        /* Allow text to shrink */
+        #enquiriesTable td {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #enquiriesTable td:nth-child(6) .badge,
+        #enquiriesTable th:nth-child(6) .badge {
+            font-size: 0.65rem !important;
+            /* smaller text */
+            padding: 2px 6px !important;
+            /* less padding */
+            min-width: auto !important;
+            /* shrink width to content */
+        }
+
+        /* User profile dropdown (mobile only) */
+        .dropdown-menu {
+            min-width: 180px !important;
+            width: auto !important;
+            padding: 8px 0 !important;
+            border-radius: 10px;
+        }
+
+        .dropdown-menu .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px !important;
+            font-size: 0.85rem;
+        }
+
+        .dropdown-menu .dropdown-item em,
+        .dropdown-menu .dropdown-item svg {
+            font-size: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="nk-content">
+    <div class="container-xl wide-xl">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+
+                <div class="nk-block-head-content">
+                    <h3 class="nk-block-title page-title">Enquiries Management</h3>
+                    <div class="nk-block-des text-soft">
+                        <p>Track and manage all customer enquiries in one place.</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="nk-block">
+            <div class="row g-3">
+                <!-- Total Enquiries Card -->
+                <div class="col-xl-3 col-lg-6 col-sm-6">
+                    <div class="card card-bordered stats-card bg-coffee-dark">
+                        <div class="card-inner py-3 px-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">Total
+                                        Enquiries</h6>
+                                    <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{total_enquiries }}</span>
+                                </div>
+                                <div class="text-white opacity-50">
+                                    <em class="icon ni ni-mail" style="font-size: 1.5rem;"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Enquiries Card -->
+                <div class="col-xl-3 col-lg-6 col-sm-6">
+                    <div class="card card-bordered stats-card bg-coffee-orange">
+                        <div class="card-inner py-3 px-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">New
+                                        Enquiries</h6>
+                                    <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{new_enquiries_count|default:0 }}</span>
+                                </div>
+                                <div class="text-white opacity-50">
+                                    <em class="icon ni ni-plus-circle" style="font-size: 1.5rem;"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In Progress Enquiries Card -->
+                <div class="col-xl-3 col-lg-6 col-sm-6">
+                    <div class="card card-bordered stats-card bg-coffee-brown">
+                        <div class="card-inner py-3 px-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">In
+                                        Progress</h6>
+                                    <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{in_progress_enquiries_count|default:0 }}</span>
+                                </div>
+                                <div class="text-white opacity-50">
+                                    <em class="icon ni ni-clock" style="font-size: 1.5rem;"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resolved Enquiries Card -->
+                <div class="col-xl-3 col-lg-6 col-sm-6">
+                    <div class="card card-bordered stats-card bg-coffee-yellow">
+                        <div class="card-inner py-3 px-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">Resolved
+                                    </h6>
+                                    <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{resolved_enquiries_count|default:0 }}</span>
+                                </div>
+                                <div class="text-white opacity-50">
+                                    <em class="icon ni ni-check-circle" style="font-size: 1.5rem;"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enquiries Table -->
+        <div class="nk-block nk-block-lg">
+            <div class="card card-bordered card-stretch">
+                <div class="card-inner-group">
+                    <div class="card-inner">
+                        <div class="card-title-group">
+                            <div class="card-title">
+                                <h5 class="title">All Enquiries</h5>
+                            </div>
+                            <div class="card-tools me-n1">
+                                <ul class="btn-toolbar">
+                                    <li>
+                                        <a href="#" class="btn btn-icon search-toggle toggle-search"
+                                            data-target="search"><em class="icon ni ni-search"></em></a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="card-search search-wrap" data-search="search">
+                                <div class="search-content">
+                                    <a href="#" class="search-back btn btn-icon toggle-search" data-target="search"><em
+                                            class="icon ni ni-arrow-left"></em></a>
+                                    <input type="text" id="card-search"
+                                        class="form-control border-transparent form-focus-none"
+                                        placeholder="Quick search by name or email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-inner" style="padding: 1.5rem;">
+                        <div class="table-responsive">
+                            <div class="nk-tb-list nk-tb-enquiries">
+                                <table id="enquiriesTable" class="table table-enquiries table-hover nowrap"
+                                    style="width:100%; margin-bottom: 0;">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="width: 60px; padding: 12px 16px;">No.</th>
+                                            <th style="padding: 12px 16px;">Name</th>
+                                            <th style="padding: 12px 16px;">Email</th>
+                                            <th style="padding: 12px 16px;">Phone</th>
+                                            <th style="width: 120px; padding: 12px 16px;">Enquiry Type</th>
+                                            <th style="width: 100px; padding: 12px 16px;">Status</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% if enquiries %}
+                                        {% for enquiry in enquiries %}
+                                        <tr style="border-bottom: 1px solid #f1f3f4;">
+                                            <td style="padding: 16px; vertical-align: middle;">
+                                                <span
+                                                    class="text-dark fw-medium">{{forloop.counter|add:enquiries.start_index|add:"-1"}}</span>
+                                            </td>
+                                            <td style="padding: 16px; vertical-align: middle;">
+                                                <a href="{% url 'dashboard:enquiry_detail' enquiry.id %}"
+                                                    class="fw-bold text-dark text-decoration-none enquiry-name-link">
+                                                    {{ enquiry.name }}
+                                                </a>
+                                                {% if enquiry.message %}
+                                                <span class="message-preview">
+                                                    {% if enquiry.message|length > 50 %}
+                                                    {{ enquiry.message|slice:":50" }}...
+                                                    {% else %}
+                                                    {{ enquiry.message }}
+                                                    {% endif %}
+                                                </span>
+                                                {% endif %}
+                                            </td>
+                                            <td style="padding: 14px; vertical-align: middle;">
+                                                <span class="text-dark">{{ enquiry.email }}</span>
+                                            </td>
+                                            <td style="padding: 14px; vertical-align: middle;">
+                                                <span class="text-muted">
+                                                    {% if enquiry.phone %}
+                                                    {{ enquiry.phone }}
+                                                    {% else %}
+                                                    —
+                                                    {% endif %}
+                                                </span>
+                                            </td>
+                                            <td style="padding: 14px; vertical-align: middle;">
+                                                <span class="badge badge-dim bg-info"
+                                                    style="color: white !important;">{{enquiry.get_enquiry_type_display}}</span>
+                                            </td>
+                                            <td style="padding: 14px; vertical-align: middle;">
+                                                {% if enquiry.status == "new" %}
+                                                <span class="badge bg-info">New</span>
+                                                {% elif enquiry.status == "in_progress" %}
+                                                <span class="badge bg-warning">In Progress</span>
+                                                {% elif enquiry.status == "resolved" %}
+                                                <span class="badge bg-success">Resolved</span>
+                                                {% elif enquiry.status == "closed" %}
+                                                <span class="badge bg-secondary">Closed</span>
+                                                {% else %}
+                                                <span class="badge bg-light text-dark">{{
+                                                    enquiry.status|capfirst}}</span>
+                                                {% endif %}
+                                            </td>
+
+                                        </tr>
+                                        {% endfor %}
+                                        {% else %}
+                                        <tr class="empty-table-row">
+                                            <td colspan="6" class="text-center py-4">
+                                                <div class="text-muted">
+                                                    <em class="icon ni ni-inbox fs-3x mb-3 d-block"></em>
+                                                    <p>No enquiries found.</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        {% if enquiries.has_other_pages %}
+        <div class="nk-block">
+            <div class="card card-bordered">
+                <div class="card-inner">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="pagination-info">
+                            <span class="text-muted">
+                                Showing {{ enquiries.start_index }} to {{ enquiries.end_index }} of
+                                {{enquiries.paginator.count }} enquiries
+                            </span>
+                        </div>
+                        <nav aria-label="Enquiry pagination">
+                            <ul class="pagination pagination-sm mb-0">
+                                {% if enquiries.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page=1" aria-label="First">
+                                        <span aria-hidden="true">&laquo;&laquo;</span>
+                                    </a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ enquiries.previous_page_number }}"
+                                        aria-label="Previous">
+                                        <span aria-hidden="true">&laquo;</span>
+                                    </a>
+                                </li>
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link">&laquo;&laquo;</span>
+                                </li>
+                                <li class="page-item disabled">
+                                    <span class="page-link">&laquo;</span>
+                                </li>
+                                {% endif %}
+
+                                {% for num in enquiries.paginator.page_range %}
+                                {% if enquiries.number == num %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                                {% elif num > enquiries.number|add:'-3' and num < enquiries.number|add:'3' %} <li
+                                    class="page-item">
+                                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                    </li>
+                                    {% endif %}
+                                    {% endfor %}
+
+                                    {% if enquiries.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ enquiries.next_page_number }}"
+                                            aria-label="Next">
+                                            <span aria-hidden="true">&raquo;</span>
+                                        </a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ enquiries.paginator.num_pages }}"
+                                            aria-label="Last">
+                                            <span aria-hidden="true">&raquo;&raquo;</span>
+                                        </a>
+                                    </li>
+                                    {% else %}
+                                    <li class="page-item disabled">
+                                        <span class="page-link">&raquo;</span>
+                                    </li>
+                                    <li class="page-item disabled">
+                                        <span class="page-link">&raquo;&raquo;</span>
+                                    </li>
+                                    {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% endif %}
+    </div>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        // Simple search functionality
+        $('#card-search').on('keyup', function () {
+            var searchValue = this.value.toLowerCase();
+            var $tableRows = $('#enquiriesTable tbody tr:not(.empty-table-row)');
+
+            $tableRows.each(function () {
+                var $row = $(this);
+                var rowText = $row.text().toLowerCase();
+
+                if (rowText.indexOf(searchValue) === -1) {
+                    $row.hide();
+                } else {
+                    $row.show();
+                }
+            });
+
+            // Update serial numbers for visible rows
+            updateSerialNumbers();
+        });
+
+        // Function to update serial numbers
+        function updateSerialNumbers() {
+            var counter = parseInt("{{ enquiries.start_index|default:1 }}") || 1;
+            $('#enquiriesTable tbody tr:visible:not(.empty-table-row)').each(function () {
+                $(this).find('td:first').text(counter);
+                counter++;
+            });
+        }
+
+
+        // Initial serial number update
+        // updateSerialNumbers();
+
+        // Toast notification function with Orca theme
+        function showToast(message, type = 'info') {
+            // Create toast container if it doesn't exist
+            let toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toast-container';
+                toastContainer.style.cssText = 'position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `toast-notification toast-${type}`;
+
+            // Orca coffee theme colors
+            let icon = '';
+            let bgGradient = '';
+            let iconColor = '';
+            switch (type) {
+                case 'success':
+                    icon = '<em class="icon ni ni-check-circle"></em>';
+                    bgGradient = 'linear-gradient(135deg, #613B38 0%, #8B4513 100%)';
+                    iconColor = '#D4AF37';
+                    break;
+                case 'error':
+                    icon = '<em class="icon ni ni-alert-circle"></em>';
+                    bgGradient = 'linear-gradient(135deg, #8B4513 0%, #A0522D 100%)';
+                    iconColor = '#FFE4B5';
+                    break;
+                case 'warning':
+                    icon = '<em class="icon ni ni-alert-fill"></em>';
+                    bgGradient = 'linear-gradient(135deg, #D2691E 0%, #CD853F 100%)';
+                    iconColor = '#FFFFFF';
+                    break;
+                case 'info':
+                    icon = '<em class="icon ni ni-info"></em>';
+                    bgGradient = 'linear-gradient(135deg, #613B38 0%, #704214 100%)';
+                    iconColor = '#F5DEB3';
+                    break;
+                default:
+                    icon = '<em class="icon ni ni-info"></em>';
+                    bgGradient = 'linear-gradient(135deg, #613B38 0%, #704214 100%)';
+                    iconColor = '#F5DEB3';
+            }
+
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 14px; padding: 18px 26px; background: ${bgGradient}; color: white; border-radius: 16px; box-shadow: 0 12px 40px rgba(97, 59, 56, 0.4), 0 4px 12px rgba(0,0,0,0.2); min-width: 350px; max-width: 520px; animation: coffeeToastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                    <span style="font-size: 26px; color: ${iconColor}; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">${icon}</span>
+                    <span style="flex: 1; font-size: 16px; font-weight: 600; text-align: left; line-height: 1.4; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); color: white; cursor: pointer; font-size: 18px; padding: 8px; opacity: 0.9; transition: all 0.2s ease; border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px);" onmouseover="this.style.background='rgba(255,255,255,0.25)'; this.style.opacity='1';" onmouseout="this.style.background='rgba(255,255,255,0.15)'; this.style.opacity='0.9';">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                toast.style.animation = 'coffeeToastOut 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53)';
+                setTimeout(() => toast.remove(), 400);
+            }, 5000);
+        }
+
+        function showConfirmToast(message, onConfirm) {
+            // Create toast container if it doesn't exist
+            let toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toast-container';
+                toastContainer.style.cssText = 'position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;';
+                document.body.appendChild(toastContainer);
+            }
+
+            // Create confirmation toast with Kaffaway theme
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification toast-confirm';
+
+            toast.innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 20px; padding: 28px; background: linear-gradient(135deg, #613B38 0%, #4A2C2A 100%); color: white; border-radius: 20px; box-shadow: 0 16px 56px rgba(97, 59, 56, 0.5), 0 8px 24px rgba(0,0,0,0.3); min-width: 420px; max-width: 520px; animation: coffeeToastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(15px);">
+                    <div style="display: flex; align-items: start; gap: 18px;">
+                        <span style="font-size: 32px; color: #D4AF37; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+                            <em class="icon ni ni-alert-fill"></em>
+                        </span>
+                        <div style="flex: 1;">
+                            <h6 style="margin: 0 0 10px 0; font-size: 20px; font-weight: 700; color: #F5DEB3; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Confirm Action</h6>
+                            <p style="margin: 0; font-size: 16px; line-height: 1.6; opacity: 0.95; color: #FFFFFF;">${message}</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 14px; justify-content: center;">
+                        <button onclick="this.closest('.toast-notification').remove()" style="padding: 14px 28px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.3s ease; min-width: 120px; backdrop-filter: blur(5px); text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
+                            Cancel
+                        </button>
+                        <button id="confirm-btn-${Date.now()}" style="padding: 14px 28px; background: linear-gradient(135deg, #D2691E 0%, #CD853F 100%); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.3s ease; min-width: 120px; box-shadow: 0 4px 12px rgba(210, 105, 30, 0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
+                            OK
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            // Add confirm button handler
+            const confirmBtn = toast.querySelector('[id^="confirm-btn-"]');
+            confirmBtn.addEventListener('click', () => {
+                toast.remove();
+                onConfirm();
+            });
+
+            // Add enhanced hover effects
+            const buttons = toast.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    if (btn.id.startsWith('confirm-btn')) {
+                        btn.style.background = 'linear-gradient(135deg, #B8860B 0%, #DAA520 100%)';
+                        btn.style.transform = 'translateY(-2px)';
+                        btn.style.boxShadow = '0 6px 16px rgba(210, 105, 30, 0.6)';
+                    } else {
+                        btn.style.background = 'rgba(255,255,255,0.25)';
+                        btn.style.transform = 'translateY(-2px)';
+                        btn.style.boxShadow = '0 4px 12px rgba(255,255,255,0.2)';
+                    }
+                });
+                btn.addEventListener('mouseleave', () => {
+                    if (btn.id.startsWith('confirm-btn')) {
+                        btn.style.background = 'linear-gradient(135deg, #D2691E 0%, #CD853F 100%)';
+                        btn.style.transform = 'translateY(0)';
+                        btn.style.boxShadow = '0 4px 12px rgba(210, 105, 30, 0.4)';
+                    } else {
+                        btn.style.background = 'rgba(255,255,255,0.15)';
+                        btn.style.transform = 'translateY(0)';
+                        btn.style.boxShadow = 'none';
+                    }
+                });
+            });
+        }
+
+        // Add CSS animations with Kaffaway theme
+        if (!document.getElementById('toast-styles')) {
+            const style = document.createElement('style');
+            style.id = 'toast-styles';
+            style.textContent = `
+                @keyframes coffeeToastIn {
+                    from {
+                        transform: scale(0.8) translateY(20px);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: scale(1) translateY(0);
+                        opacity: 1;
+                    }
+                }
+                @keyframes coffeeToastOut {
+                    from {
+                        transform: scale(1) translateY(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: scale(0.8) translateY(-20px);
+                        opacity: 0;
+                    }
+                }
+                .toast-notification {
+                    margin-bottom: 12px;
+                }
+                #toast-container {
+                    pointer-events: none;
+                }
+                #toast-container .toast-notification {
+                    pointer-events: all;
+                }
+                /* Coffee theme gradient backgrounds for better visual hierarchy */
+                .toast-success {
+                    background: linear-gradient(135deg, #613B38 0%, #8B4513 100%) !important;
+                }
+                .toast-error {
+                    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%) !important;
+                }
+                .toast-warning {
+                    background: linear-gradient(135deg, #D2691E 0%, #CD853F 100%) !important;
+                }
+                .toast-info {
+                    background: linear-gradient(135deg, #613B38 0%, #704214 100%) !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Archetypes | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Archetypes</h3>
+            <div class="nk-block-des text-soft">
+                <p>Manage financial archetypes and their expectations.</p>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <div class="toggle-wrap nk-block-tools-toggle">
+                <a href="#" class="btn btn-icon btn-trigger toggle-expand me-n1" data-target="pageMenu"><em
+                        class="icon ni ni-more-v"></em></a>
+                <div class="toggle-expand-content" data-content="pageMenu">
+                    <ul class="nk-block-tools g-3">
+                        <li class="nk-block-tools-opt">
+                            <a href="{% url 'dashboard:archetype_create' %}"
+                                class="btn btn-sidebar-teal d-none d-md-inline-flex"><em
+                                    class="icon ni ni-plus"></em><span>Add Archetype</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered card-stretch">
+        <div class="card-inner-group">
+            <div class="card-inner p-0">
+                <div class="nk-tb-list nk-tb-ulist">
+                    <div class="nk-tb-item nk-tb-head">
+                        <div class="nk-tb-col"><span class="sub-text">Name</span></div>
+                        <div class="nk-tb-col nk-tb-col-md"><span class="sub-text">Description</span></div>
+                        <div class="nk-tb-col nk-tb-col-md"><span class="sub-text">Status</span></div>
+                        <div class="nk-tb-col nk-tb-col-tools text-end">
+                            <span class="sub-text text-nowrap">Actions</span>
+                        </div>
+                    </div>
+
+                    {% for archetype in archetypes %}
+                    <div class="nk-tb-item">
+                        <div class="nk-tb-col">
+                            <div class="user-card">
+                                {% if archetype.archetype_image %}
+                                <div class="user-avatar sq-avatar bg-primary">
+                                    <img src="{{ archetype.archetype_image.url }}" alt=""
+                                        style="width: 100%; height: 100%; object-fit: cover;"onerror="this.onerror=null;this.parentNode.innerHTML='<span>{{ archetype.name|slice:':2'|upper|escapejs }}</span>';">
+                                </div>
+                                {% else %}
+                                <div class="user-avatar sq-avatar bg-primary">
+                                    <span>{{ archetype.name|slice:":2"|upper }}</span>
+                                </div>
+                                {% endif %}
+                                <div class="user-info">
+                                    <span class="tb-lead"><a
+                                            href="{% url 'dashboard:archetype_detail' archetype.pk %}">{{ archetype.name }}</a></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="nk-tb-col nk-tb-col-md">
+                            <span class="tb-sub">{{ archetype.description|truncatechars:100 }}</span>
+                        </div>
+                        <div class="nk-tb-col nk-tb-col-md">
+                            {% if archetype.is_active %}
+                            <span class="tb-status text-success">Active</span>
+                            {% else %}
+                            <span class="tb-status text-danger">Inactive</span>
+                            {% endif %}
+                        </div>
+                        <div class="nk-tb-col nk-tb-col-tools">
+                            <ul class="nk-tb-actions gx-1">
+                                <li>
+                                    <div class="drodown">
+                                        <a href="#" class="dropdown-toggle btn btn-icon btn-trigger"
+                                            data-bs-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <ul class="link-list-opt no-bdr">
+                                                <li><a href="{% url 'dashboard:archetype_detail' archetype.pk %}"><em
+                                                            class="icon ni ni-eye"></em><span>View Details</span></a>
+                                                </li>
+                                                <li><a href="{% url 'dashboard:archetype_update' archetype.pk %}"><em
+                                                            class="icon ni ni-edit"></em><span>Edit Archetype</span></a>
+                                                </li>
+                                                <li><a href="{% url 'dashboard:archetype_delete' archetype.pk %}"><em
+                                                            class="icon ni ni-trash"></em><span>Delete
+                                                            Archetype</span></a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="nk-tb-item">
+                        <div class="nk-tb-col text-center" colspan="4">
+                            <span class="sub-text">No archetypes found.</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

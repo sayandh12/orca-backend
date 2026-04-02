@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Product Details</h3>
+            <div class="nk-block-des text-soft">
+                <ul class="list-inline">
+                    <li>Product Name: <span class="text-base">{{ product.name }}</span></li>
+                    <li>Status:
+                        {% if product.is_active %}
+                        <span class="text-success">Active</span>
+                        {% else %}
+                        <span class="text-danger">Inactive</span>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <div class="toggle-wrap nk-block-tools-toggle">
+                <a href="#" class="btn btn-icon btn-trigger toggle-expand me-n1" data-target="pageMenu"><em
+                        class="icon ni ni-more-v"></em></a>
+                <div class="toggle-expand-content" data-content="pageMenu">
+                    <ul class="nk-block-tools g-3">
+                        <li>
+                            <a href="{% url 'dashboard:product_list' %}" class="btn btn-outline-light"><em
+                                    class="icon ni ni-arrow-left"></em><span>Back to Products</span></a>
+                        </li>
+                        <li>
+                            <a href="{% url 'dashboard:product_update' product.pk %}" class="btn btn-primary"><em
+                                    class="icon ni ni-edit"></em><span>Edit Product</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label class="form-label text-muted">Product Name</label>
+                        <div class="form-control-wrap">
+                            <div class="form-control-plaintext fw-bold">{{ product.name }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label class="form-label text-muted">Category</label>
+                        <div class="form-control-wrap">
+                            <div class="form-control-plaintext">{{ product.get_category_display }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label class="form-label text-muted">Financial Dimension</label>
+                        <div class="form-control-wrap">
+                            <div class="form-control-plaintext">{{ product.dimension }}</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Status -->
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label class="form-label text-muted">Status</label>
+                        <div class="form-control-wrap">
+                            {% if product.is_active %}
+                            <span class="badge badge-dim bg-success">Active</span>
+                            {% else %}
+                            <span class="badge badge-dim bg-danger">Inactive</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="preview-hr">
+
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="form-label text-muted">Description</label>
+                        <div class="form-control-wrap">
+                            <div class="form-control-plaintext">{{ product.description|linebreaks }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="form-label text-muted">Disclaimer</label>
+                        <div class="form-control-wrap">
+                            <div class="alert alert-light">
+                                <em class="icon ni ni-info"></em> {{ product.disclaimer|linebreaks }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Question Details | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Question Details</h3>
+            <div class="nk-block-des text-soft">
+                <p>For Quiz: <a href="{% url 'dashboard:quiz_detail' question.quiz.pk %}"><strong>{{ question.quiz.title }}</strong></a></p>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <div class="toggle-wrap nk-block-tools-toggle">
+                <a href="#" class="btn btn-icon btn-trigger toggle-expand me-n1" data-target="pageMenu"><em
+                        class="icon ni ni-more-v"></em></a>
+                <div class="toggle-expand-content" data-content="pageMenu">
+                    <ul class="nk-block-tools g-3">
+                        <li>
+                            <a href="{% url 'dashboard:quiz_detail' question.quiz.pk %}"
+                                class="btn btn-outline-light"><em class="icon ni ni-arrow-left"></em><span>Back to
+                                    Quiz</span></a>
+                        </li>
+                        <li>
+                            <a href="{% url 'dashboard:question_update' question.pk %}" class="btn btn-primary"><em
+                                    class="icon ni ni-edit"></em><span>Edit Question</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <h5 class="title">{{ question.question_text }}</h5>
+            <div class="row g-3 mt-2">
+                <div class="col-md-3 col-sm-6">
+                    <span class="sub-text">Type</span>
+                    <span class="lead-text">{{ question.get_question_type_display }}</span>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <span class="sub-text">Dimension</span>
+                    <span class="lead-text">{{ question.get_financial_dimension_display }}</span>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <span class="sub-text">Weight</span>
+                    <span class="lead-text">{{ question.weight }}</span>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <span class="sub-text">Order</span>
+                    <span class="lead-text">{{ question.order }}</span>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <span class="sub-text">Status</span>
+                    {% if question.is_active %}
+                    <span class="text-success">Active</span>
+                    {% else %}
+                    <span class="text-danger">Inactive</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="card-inner border-top">
+            <h6 class="title mb-3">Answer Options</h6>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Option Text</th>
+                            <th>Score Value</th>
+                            <th>Order</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for option in options %}
+                        <tr>
+                            <td>
+                                <span class="tb-lead">{{ option.option_text }}</span>
+                            </td>
+                            <td>
+                                <span class="fw-bold text-dark">{{ option.score_value }}</span>
+                            </td>
+                            <td>
+                                <span>{{ option.order }}</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-soft">No options defined.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

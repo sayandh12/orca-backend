@@ -1,0 +1,407 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Orca {% endblock %}
+
+{% block content %}
+
+<style>
+    /* =====================================================
+   MOBILE VIEW (≤ 576px)
+   ===================================================== */
+    @media (max-width: 576px) {
+
+        /* Override centered layout only for cards */
+        .stats-card .card-inner {
+            text-align: left !important;
+            margin-top: -15px;
+        }
+
+        .stats-card .card-inner>div>div {
+            padding-left: 9px;
+        }
+
+        /* Restore row-style layout inside card */
+        .stats-card .card-inner>div {
+            flex-direction: row !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            text-align: left !important;
+        }
+
+        /* Title alignment */
+        .stats-card .subtitle {
+            margin-top: 0 !important;
+            text-align: left !important;
+        }
+
+        /* Number alignment */
+        .stats-card .amount {
+            margin: 0 !important;
+            text-align: left !important;
+        }
+
+        /* Icon alignment (right side) */
+        .stats-card em.icon {
+            margin: 0 !important;
+            opacity: 0.6;
+        }
+
+
+        /* Remove Bootstrap gutter spacing between cards */
+        .nk-block .row.g-3 {
+            --bs-gutter-x: 0 !important;
+            --bs-gutter-y: 0 !important;
+            row-gap: 0 !important;
+        }
+
+        /* Remove extra spacing from columns */
+        .nk-block .row.g-3>div {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        /* Stats card spacing */
+        .stats-card {
+            margin-bottom: 0 !important;
+        }
+
+        /* Title spacing */
+        .stats-card .subtitle {
+            margin-top: 18px !important;
+        }
+
+        /* User profile dropdown (mobile only) */
+        .dropdown-menu {
+            min-width: 180px !important;
+            width: auto !important;
+            padding: 8px 0 !important;
+            border-radius: 10px;
+        }
+
+        .dropdown-menu .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px !important;
+            font-size: 0.85rem;
+        }
+
+        .dropdown-menu .dropdown-item em,
+        .dropdown-menu .dropdown-item svg {
+            font-size: 1rem;
+        }
+    }
+
+    /* =====================================================
+   TABLET VIEW (576px – 767px)
+   ===================================================== */
+    @media (min-width: 576px) and (max-width: 767px) {
+        .stats-card .card-inner {
+            text-align: left !important;
+        }
+
+        .stats-card .card-inner>div>div {
+            padding-left: 10px;
+        }
+
+        .stats-card .card-inner>div {
+            flex-direction: row !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            text-align: left !important;
+        }
+
+        /* Left-align quantity */
+        .stats-card .amount {
+            margin: 0 !important;
+            text-align: left !important;
+        }
+
+        /* Icon stays on right */
+        .stats-card em.icon {
+            margin: 0 !important;
+            font-size: 1.4rem;
+            opacity: 0.6;
+        }
+    }
+</style>
+
+
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Orca Dashboard</h3>
+            <div class="nk-block-des text-soft">
+                <p>Welcome to Orca Business Management Center.</p>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <!-- Reports button removed -->
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="nk-block">
+    <div class="row g-3">
+        <!-- Total Customers Card -->
+        <div class="col-xl-4 col-sm-6">
+            <div class="card card-bordered stats-card bg-coffee-brown">
+                <div class="card-inner py-3 px-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">Total Customers
+                            </h6>
+                            <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{total_customers|floatformat:0 }}</span>
+                        </div>
+                        <div class="text-white opacity-50">
+                            <em class="icon ni ni-users" style="font-size: 1.5rem;"></em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Total Quiz Attempts Card -->
+        <div class="col-xl-4 col-sm-6">
+            <div class="card card-bordered stats-card bg-coffee-dark">
+                <div class="card-inner py-3 px-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">Total Quiz
+                                Submitted</h6>
+                            <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{total_quiz_submitted|floatformat:0 }}</span>
+                        </div>
+                        <div class="text-white opacity-50">
+                            <em class="icon ni ni-task" style="font-size: 1.5rem;"></em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Enquiries Card -->
+        <div class="col-xl-4 col-sm-6">
+            <div class="card card-bordered stats-card bg-coffee-yellow">
+                <div class="card-inner py-3 px-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="subtitle text-white opacity-75 mb-1" style="font-size: 0.75rem;">Total Enquiries
+                            </h6>
+                            <span class="amount text-white fw-bold" style="font-size: 1.5rem;">{{total_enquiries|floatformat:0 }}</span>
+                        </div>
+                        <div class="text-white opacity-50">
+                            <em class="icon ni ni-help-alt" style="font-size: 1.5rem;"></em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-gs mt-2 mb-2">
+    <!-- Content Activity Overview Chart -->
+    <div class="col-xxl-8 col-lg-7">
+        <div class="card card-full">
+            <div class="card-inner">
+                <div class="card-title-group">
+                    <div class="card-title">
+                        <h6 class="title">Content Activity Overview</h6>
+                    </div>
+                    <div class="card-tools">
+                        <ul class="card-tools-nav week-month-nav">
+                            <li><a href="javascript:void(0)" data-type="week" id="chart-week-btn"><span>Week</span></a>
+                            </li>
+                            <li class="active"><a href="javascript:void(0)" data-type="month"
+                                    id="chart-month-btn"><span>Month</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card-inner pt-0">
+                <ul class="d-flex justify-content-center flex-wrap gx-3 mb-2">
+                    <li class="align-center"><span class="dot" data-bg="#107468"></span><span class="ms-1">Quizzes
+                            Submitted</span></li>
+                </ul>
+                <div class="nk-cmwg2-ck">
+                    <canvas class="campaign-line-chart-s2" id="contentActivityChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enquiries Graph -->
+    <div class="col-xxl-4 col-lg-5">
+        <div class="card card-full">
+            <div class="card-inner">
+                <div class="card-title-group">
+                    <div class="card-title">
+                        <h6 class="title">Enquiries</h6>
+                    </div>
+                    <div class="card-tools"><a href="{% url 'dashboard:enquiry_list' %}" class="link">View All</a></div>
+                </div>
+            </div>
+            <div class="card-inner pt-0">
+                <div class="mb-4">
+                    <span class="fs-2 lh-1 mb-1 text-head">{{ total_enquiries|floatformat:0 }}</span>
+                    <div class="sub-text">Total Enquiries</div>
+                </div>
+                <div class="nk-cmwg4-ck">
+                    <canvas class="campaign-line-chart-s3" id="enquiriesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+{{ chart_months|json_script:"chart-months-data" }}
+{{ enquiry_chart_data|json_script:"enquiry-chart-data" }}
+{{ quiz_chart_data_month|json_script:"quiz-chart-data-month" }}
+{{ quiz_chart_data_week|json_script:"quiz-chart-data-week" }}
+{{ week_labels|json_script:"week-labels-data" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    (function () {
+        "use strict";
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Helper function to get data from json_script
+            function getJsonData(id) {
+                const element = document.getElementById(id);
+                return element ? JSON.parse(element.textContent) : [];
+            }
+
+            const chartMonths = getJsonData('chart-months-data');
+            const weekLabels = getJsonData('week-labels-data');
+            const enquiryData = getJsonData('enquiry-chart-data');
+            const quizDataMonth = getJsonData('quiz-chart-data-month');
+            const quizDataWeek = getJsonData('quiz-chart-data-week');
+
+            // Content Activity Overview Chart
+            const contentActivityCtx = document.getElementById('contentActivityChart');
+            let contentActivityChart;
+
+            if (contentActivityCtx) {
+                contentActivityChart = new Chart(contentActivityCtx, {
+                    type: 'line',
+                    data: {
+                        labels: chartMonths,
+                        datasets: [{
+                            label: 'Quizzes Submitted',
+                            data: quizDataMonth,
+                            borderColor: '#107468',
+                            backgroundColor: 'rgba(16, 116, 104, 0.1)',
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#107468',
+                            pointHoverBackgroundColor: '#107468',
+                            pointHoverBorderColor: '#fff',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#1c2b46',
+                                titleFont: { size: 13 },
+                                bodyFont: { size: 12 },
+                                padding: 10,
+                                displayColors: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0,0,0,0.05)', drawBorder: false },
+                                ticks: {
+                                    stepSize: 1,
+                                    color: '#8094ae',
+                                    callback: function (v) { if (Number.isInteger(v)) return v; }
+                                }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: '#8094ae' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Toggle Logic for Activity Chart
+            document.querySelectorAll('.week-month-nav a').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const type = this.getAttribute('data-type');
+
+                    // Update active state
+                    document.querySelectorAll('.week-month-nav li').forEach(li => li.classList.remove('active'));
+                    this.parentElement.classList.add('active');
+
+                    if (contentActivityChart) {
+                        if (type === 'week') {
+                            contentActivityChart.data.labels = weekLabels;
+                            contentActivityChart.data.datasets[0].data = quizDataWeek;
+                        } else {
+                            contentActivityChart.data.labels = chartMonths;
+                            contentActivityChart.data.datasets[0].data = quizDataMonth;
+                        }
+                        contentActivityChart.update();
+                    }
+                });
+            });
+
+            // Enquiries Chart
+            const enquiriesCtx = document.getElementById('enquiriesChart');
+            if (enquiriesCtx) {
+                new Chart(enquiriesCtx, {
+                    type: 'line',
+                    data: {
+                        labels: chartMonths,
+                        datasets: [{
+                            label: 'Enquiries',
+                            data: enquiryData,
+                            borderColor: '#107468',
+                            backgroundColor: 'rgba(16, 116, 104, 0.1)',
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#107468',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0,0,0,0.05)', drawBorder: false },
+                                ticks: {
+                                    stepSize: 1,
+                                    color: '#8094ae',
+                                    callback: function (v) { if (Number.isInteger(v)) return v; }
+                                }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: '#8094ae' }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    })();
+</script>
+{% endblock %}

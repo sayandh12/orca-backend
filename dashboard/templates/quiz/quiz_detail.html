@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ quiz.title }} | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">{{ quiz.title }}</h3>
+            <div class="nk-block-des text-soft">
+                <p>{{ quiz.description }}</p>
+            </div>
+            <div class="nk-block-des text-soft mt-1">
+                <ul class="list-inline">
+                    <li>Total Questions: <span class="text-base">{{ quiz.questions.count }}</span></li>
+                    <li>Status:
+                        {% if quiz.is_active %}
+                        <span class="text-success">Active</span>
+                        {% else %}
+                        <span class="text-danger">Inactive</span>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <div class="toggle-wrap nk-block-tools-toggle">
+                <a href="#" class="btn btn-icon btn-trigger toggle-expand me-n1" data-target="pageMenu"><em
+                        class="icon ni ni-more-v"></em></a>
+                <div class="toggle-expand-content" data-content="pageMenu">
+                    <ul class="nk-block-tools g-3">
+                        <li>
+                            <a href="{% url 'dashboard:quiz_list' %}" class="btn btn-outline-light"><em
+                                    class="icon ni ni-arrow-left"></em><span>Back to Quizzes</span></a>
+                        </li>
+                        <li>
+                            <a href="{% url 'dashboard:question_create' quiz.pk %}" class="btn btn-sidebar-teal"><em
+                                    class="icon ni ni-plus"></em><span>Add Question</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered card-stretch">
+        <div class="card-inner-group nk-tb-list nk-tb-ulist">
+            <div class="nk-tb-item nk-tb-head">
+                <div class="nk-tb-col"><span class="sub-text">Order</span></div>
+                <div class="nk-tb-col text-wrap" style="width: 40%;"><span class="sub-text">Question</span></div>
+                <div class="nk-tb-col nk-tb-col-md"><span class="sub-text">Type</span></div>
+                <div class="nk-tb-col nk-tb-col-md"><span class="sub-text">Dimension</span></div>
+                <div class="nk-tb-col nk-tb-col-md"><span class="sub-text">Status</span></div>
+                <div class="nk-tb-col nk-tb-col-tools text-end text-nowrap">
+                    <span class="sub-text">Actions</span>
+                </div>
+            </div>
+
+            {% for question in questions %}
+            <div class="nk-tb-item">
+                <div class="nk-tb-col">
+                    <span>{{ question.order }}</span>
+                </div>
+                <div class="nk-tb-col text-wrap" style="width: 40%;">
+                    <span class="tb-lead"><a href="{% url 'dashboard:question_detail' question.pk %}">{{ question.question_text|truncatechars:100 }}</a></span>
+
+                </div>
+                <div class="nk-tb-col nk-tb-col-md">
+                    <span class="badge badge-dim bg-outline-primary"
+                        style="width: 120px; display: inline-block; text-align: center;">{{ question.get_question_type_display }}</span>
+                </div>
+                <div class="nk-tb-col nk-tb-col-md">
+                    <span class="text-soft">{{ question.get_financial_dimension_display }}</span>
+                </div>
+                <div class="nk-tb-col nk-tb-col-md">
+                    {% if question.is_active %}
+                    <span class="tb-status text-success">Active</span>
+                    {% else %}
+                    <span class="tb-status text-danger">Inactive</span>
+                    {% endif %}
+                </div>
+                <div class="nk-tb-col nk-tb-col-tools">
+                    <ul class="nk-tb-actions gx-1">
+                        <li>
+                            <div class="drodown">
+                                <a href="#" class="dropdown-toggle btn btn-icon btn-trigger"
+                                    data-bs-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <ul class="link-list-opt no-bdr">
+                                        <li><a href="{% url 'dashboard:question_update' question.pk %}"><em
+                                                    class="icon ni ni-edit"></em><span>Edit Question</span></a></li>
+                                        <li><a href="{% url 'dashboard:question_delete' question.pk %}"><em
+                                                    class="icon ni ni-trash"></em><span>Delete Question</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            {% empty %}
+            <div class="nk-tb-item">
+                <div class="nk-tb-col" colspan="6">
+                    <span class="text-center">No questions found for this quiz.</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

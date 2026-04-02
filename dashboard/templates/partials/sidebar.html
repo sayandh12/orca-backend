@@ -1,0 +1,113 @@
+{% load static %}
+<div class="nk-sidebar is-dark nk-sidebar-fixed" data-content="sidebarMenu">
+    <div class="nk-sidebar-element nk-sidebar-head">
+        <div class="nk-sidebar-brand">
+            <a href="{% url 'dashboard:index' %}" class="logo-link nk-sidebar-logo">
+                <img class="logo-img" src="{% static 'images/orcalogo.png' %}" alt="orca-logo"
+                    style="height: 80px; width: auto;">
+            </a>
+        </div>
+
+        <div class="nk-menu-trigger me-n2">
+            <a href="#" class="nk-nav-toggle nk-quick-nav-icon d-xl-none" data-target="sidebarMenu">
+                <em class="icon ni ni-arrow-left"></em>
+            </a>
+        </div>
+    </div>
+
+    <div class="nk-sidebar-element">
+        <div class="nk-sidebar-content">
+            <div class="nk-sidebar-menu" data-simplebar>
+                <ul class="nk-menu">
+
+                    <!-- Dashboard -->
+                    <li class="nk-menu-item {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                        <a href="{% url 'dashboard:index' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-dashboard"></em></span>
+                            <span class="nk-menu-text">Dashboard</span>
+                        </a>
+                    </li>
+
+                    <!-- Users -->
+                    <li class="nk-menu-item {% if 'user' in request.resolver_match.url_name %}active{% endif %}">
+                        <a href="{% url 'dashboard:user_list' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-users"></em></span>
+                            <span class="nk-menu-text">Users</span>
+                            {% if new_user_count > 0 %}
+                            <span class="badge bg-danger d-flex align-items-center justify-content-center"
+                                style="position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: bold; color: white; padding: 0;">
+                                {{ new_user_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    <!-- Enquiries -->
+                    <li class="nk-menu-item {% if 'enquiry' in request.resolver_match.url_name %}active{% endif %}">
+                        <a href="{% url 'dashboard:enquiry_list' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-help-alt"></em></span>
+                            <span class="nk-menu-text">Enquiries</span>
+                            {% if new_enquiry_count > 0 %}
+                            <span class="badge bg-danger d-flex align-items-center justify-content-center rounded-5"
+                                style="position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: bold; color: white; padding: 0;">
+                                {{ new_enquiry_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    <!-- Quizzes -->
+                    <li
+                        class="nk-menu-item {% if 'quiz' in request.resolver_match.url_name or 'question' in request.resolver_match.url_name %}active{% endif %}">
+                        <a href="{% url 'dashboard:quiz_list' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-task"></em></span>
+                            <span class="nk-menu-text">Quizzes</span>
+                        </a>
+                    </li>
+
+                    <!-- Wellness Score -->
+                    <li class="nk-menu-item {% if 'wellness' in request.resolver_match.url_name %}active{% endif %}">
+                        <a href="{% url 'dashboard:wellness_score_list' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-activity-round"></em></span>
+                            <span class="nk-menu-text">Wellness Score</span>
+                        </a>
+                    </li>
+
+                    <!-- Modules -->
+                    <li
+                        class="nk-menu-item {% if 'module' in request.resolver_match.url_name or 'lesson' in request.resolver_match.url_name %}active{% endif %}">
+                        <a href="{% url 'dashboard:module_list' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-book"></em></span>
+                            <span class="nk-menu-text">Modules</span>
+                        </a>
+                    </li>
+
+                    <!-- Products -->
+                    <li class="nk-menu-item {% if 'product' in request.resolver_match.url_name %}active{% endif %}">
+                        <a href="{% url 'dashboard:product_list' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-box"></em></span>
+                            <span class="nk-menu-text">Products</span>
+                        </a>
+                    </li>
+
+                    <!-- Archetypes -->
+                    <li class="nk-menu-item {% if 'archetype' in request.resolver_match.url_name %}active{% endif %}">
+                        <a href="{% url 'dashboard:archetype_list' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-users-fill"></em></span>
+                            <span class="nk-menu-text">Archetypes</span>
+                        </a>
+                    </li>
+
+                    <!-- Blogs -->
+                    <li class="nk-menu-item {% if 'blog' in request.resolver_match.url_name %}active{% endif %}">
+                        <a href="{% url 'dashboard:blog_list' %}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-book"></em></span>
+                            <span class="nk-menu-text">Blogs</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

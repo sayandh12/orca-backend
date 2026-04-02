@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Wellness Scores | orca{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Wellness Scores</h3>
+            <div class="nk-block-des text-soft">
+                <p>Track and manage user financial wellness assessments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered card-stretch">
+        <div class="card-inner-group">
+            <div class="card-inner position-relative card-tools-toggle">
+                <div class="card-title-group">
+                    <div class="card-tools">
+                        <div class="form-inline flex-nowrap gx-3">
+                            <form method="get" action="{% url 'dashboard:wellness_score_list' %}" class="form-strip">
+                                <div class="form-control-wrap">
+                                    <div class="form-icon form-icon-left">
+                                        <em class="icon ni ni-search"></em>
+                                    </div>
+                                    <input type="text" name="search" class="form-control form-focus-none"
+                                        placeholder="Search by name or email" value="{{ search_query }}">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-inner p-0">
+                <div class="nk-tb-list nk-tb-ulist">
+                    <div class="nk-tb-item nk-tb-head">
+                        <div class="nk-tb-col"><span class="sub-text">User</span></div>
+                        <div class="nk-tb-col tb-col-md"><span class="sub-text">Email</span></div>
+                        <div class="nk-tb-col"><span class="sub-text">Wellness Score</span></div>
+                        <div class="nk-tb-col tb-col-lg"><span class="sub-text">Last Completed</span></div>
+                        <div class="nk-tb-col nk-tb-col-tools text-end">
+                            <span class="sub-text">Action</span>
+                        </div>
+                    </div>
+
+                    {% for item in page_obj %}
+                    <div class="nk-tb-item">
+                        <div class="nk-tb-col">
+                            <div class="user-card">
+                                <div class="user-avatar bg-primary">
+                                    {% if item.profile_image %}
+                                    <img src="{{ item.profile_image }}" alt="{{ item.display_name }}"
+                                        style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                                    {% else %}
+                                    <span>{{ item.initials }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="user-info">
+                                    <span class="tb-lead">
+                                        <a href="{% url 'dashboard:wellness_report_detail' item.user_id_hash %}">
+                                            {{ item.display_name }}</a> <span
+                                            class="dot dot-success d-md-none ms-1"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="nk-tb-col tb-col-md">
+                            <span>{{ item.user.email }}</span>
+                        </div>
+                        <div class="nk-tb-col">
+                            {% if item.latest_attempt %}
+                            <span
+                                class="badge badge-dim {% if item.latest_attempt.financial_score >= 800 %}bg-success{% elif item.latest_attempt.financial_score >= 500 %}bg-warning{% else %}bg-danger{% endif %}">
+                                {{ item.latest_attempt.financial_score }} / 999
+                            </span>
+                            {% else %}
+                            <span class="badge badge-dim bg-light">No score yet</span>
+                            {% endif %}
+                        </div>
+                        <div class="nk-tb-col tb-col-lg">
+                            <span>{{ item.latest_attempt.completed_at|date:"M d, Y"|default:"-" }}</span>
+                        </div>
+                        <div class="nk-tb-col nk-tb-col-tools text-end">
+                            {% if item.latest_attempt %}
+                            <ul class="nk-tb-actions gx-1">
+                                <li>
+                                    <a href="{% url 'dashboard:wellness_report_detail' item.user_id_hash %}"
+                                        class="btn btn-trigger btn-icon" data-bs-toggle="tooltip"
+                                        data-bs-placement="top" title="View Details">
+                                        <em class="icon ni ni-eye"></em>
+                                    </a>
+                                </li>
+                            </ul>
+                            {% else %}
+                            <span class="text-soft small">N/A</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="nk-tb-item">
+                        <div class="nk-tb-col text-center" colspan="5">
+                            <span class="sub-text">No users found.</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% if page_obj.has_other_pages %}
+            <div class="card-inner">
+                <div class="nk-block-between-md g-3">
+                    <div class="g">
+                        <ul class="pagination justify-content-center justify-content-md-start">
+                            {% if page_obj.has_previous %}
+                            <li class="page-item"><a class="page-link"
+                                    href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">Prev</a>
+                            </li>
+                            {% endif %}
+
+                            {% for i in page_obj.paginator.page_range %}
+                            <li class="page-item {% if page_obj.number == i %}active{% endif %}">
+                                <a class="page-link" href="?page={{ i }}{% if search_query %}&search={{ search_query }}{% endif %}">{{ i }}</a>
+                            </li>
+                            {% endfor %}
+
+                            {% if page_obj.has_next %}
+                            <li class="page-item"><a class="page-link"
+                                    href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">Next</a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

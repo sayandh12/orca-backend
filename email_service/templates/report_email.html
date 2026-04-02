@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .header {
+            background-color: #0d765a;
+            padding: 35px 20px;
+            text-align: center;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .content {
+            padding: 40px 35px;
+            line-height: 1.6;
+        }
+
+        .content h2 {
+            color: #0F172A;
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #4b5563;
+        }
+
+        .attachment-box {
+            background-color: #F8FAFC;
+            border-left: 4px solid #3B82F6;
+            padding: 16px 20px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+
+        .attachment-box p {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #1E293B;
+        }
+
+        .footer {
+            background-color: #F8FAFC;
+            padding: 25px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748B;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="{% if logo_url %}{{ logo_url }}{% else %}{% static 'images/orcalogo.png' %}{% endif %}"
+                alt="Orca Logo" height="30" style="vertical-align: middle; margin-right: 10px;">
+            <h1 style="display: inline-block; vertical-align: middle;">Orca Financial</h1>
+        </div>
+        <div class="content">
+            <h2>Your Financial Wellness Report is Ready</h2>
+            <p>Hi {{ user.first_name|default:"there" }},</p>
+            <p>We have successfully compiled your comprehensive Financial Wellness Analysis. This personalized report
+                provides a deep dive into your current financial health, identifies your wealth archetype, and delivers
+                actionable insights to guide your next steps.</p>
+
+            <p>You can also view and download your report on our website</p>
+
+            <div class="attachment-box">
+                <p>📁 Please find your securely attached PDF report included with this email.</p>
+            </div>
+
+            <p>If you have any questions about your report or need expert guidance to help implement your financial
+                plan, our specialized team is always here to help.</p>
+
+            <p>Best regards,<br><strong>The Orca Team</strong></p>
+        </div>
+        <div class="footer">
+            <p>&copy; {% now "Y" %} Orca Financial. All rights reserved.</p>
+            <p>This email was intended for {{ user.email }}.</p>
+        </div>
+    </div>
+</body>
+
+</html>

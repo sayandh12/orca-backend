@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if module %}Edit Module{% else %}Add Module{% endif %} | Orca Dashboard{% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">{% if module %}Edit Module{% else %}Add Module{% endif %}</h3>
+            <div class="nk-block-des text-soft">
+                <p>Fill in the details below to {% if module %}update the{% else %}create a new{% endif %} module.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered">
+        <div class="card-inner">
+            <form action="" method="post" class="form-validate is-alter" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row g-4">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="form-label" for="title">Title</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="form-control" id="title" name="title"
+                                    value="{{ module.title }}" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-label" for="description">Description</label>
+                            <div class="form-control-wrap">
+                                <textarea class="form-control no-resize" id="description"
+                                    name="description">{{ module.description }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="is_active" name="is_active" {% if module.is_active or not module %}checked{% endif %}>
+                            <label class="custom-control-label" for="is_active">Active</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-lg btn-primary">Save Module</button>
+                            <a href="{% url 'dashboard:module_list' %}" class="btn btn-lg btn-light">Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} User Details | Orca {% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between g-3">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">User / <strong class="text-primary small">{{ user_data.full_name}}</strong></h3>
+            <div class="nk-block-des text-soft">
+                <ul class="list-inline">
+                    <li>User ID: <span class="text-base">{{ user_data.user_id }}</span></li>
+                    <li>Joined: <span class="text-base">{{ user_data.date_joined|date:"d M, Y" }}</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="nk-block-head-content">
+            <a href="{% url 'dashboard:user_list' %}" class="btn btn-outline-light bg-white d-none d-sm-inline-flex"><em
+                    class="icon ni ni-arrow-left"></em><span>Back to List</span></a>
+            <a href="{% url 'dashboard:user_list' %}"
+                class="btn btn-icon btn-outline-light bg-white d-inline-flex d-sm-none"><em
+                    class="icon ni ni-arrow-left"></em></a>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="row g-gs">
+        <div class="col-lg-4 col-xl-4">
+            <div class="card card-bordered">
+                <div class="card-inner-group">
+                    <div class="card-inner">
+                        <div class="user-card user-card-s2">
+                            <div class="user-avatar lg bg-primary">
+                                {% if user_data.profile.profile_image %}
+                                <img src="{{ user_data.profile.profile_image }}" alt="{{ user_data.full_name }}"
+                                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                                {% else %}
+                                <span>{{ user_data.full_name|slice:":2"|upper }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="user-info">
+                                <div class="badge badge-outline-light badge-pill mb-1">User</div>
+                                <h5>{{user_data.full_name|title}}</h5>
+                                <span class="sub-text">{{user_data.email}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-inner">
+                        <h6 class="overline-title-alt mb-2">Personal Information</h6>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <span class="sub-text">Phone:</span>
+                                <span>{{ user_data.phone_number|default:"N/A" }}</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="sub-text">Gender:</span>
+                                <span>{{ user_data.profile.gender|default:"N/A"|title }}</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="sub-text">Age:</span>
+                                <span>{{ user_data.profile.age|default:"N/A" }}</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="sub-text">Location:</span>
+                                <span>{{ user_data.profile.location|default:"N/A" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-inner">
+                        <h6 class="overline-title-alt mb-2">Financial Status</h6>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <span class="sub-text">Annual Income:</span>
+                                <span>{{ user_data.profile.annual_income|default:"N/A" }}</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="sub-text">Employment:</span>
+                                <span>{{ user_data.profile.employment_type|default:"N/A"|title }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8 col-xl-8">
+            <div class="row g-gs">
+                <!-- wellness score -->
+                <div class="col-md-6">
+                    <div class="card card-bordered card-full">
+                        <div class="card-inner">
+                            <div class="card-title-group align-start mb-0">
+                                <div class="card-title">
+                                    <h6 class="subtitle">Latest Wellness Score</h6>
+                                </div>
+                            </div>
+                            <div class="card-amount mt-1">
+                                {% if user_data.progress.latest_quiz_score is not None %}
+                                <span class="amount">{{ user_data.progress.latest_quiz_score }} <span
+                                        class="currency">PTS</span></span>
+                                {% else %}
+                                <span class="amount text-soft">No Quiz Taken</span>
+                                {% endif %}
+                            </div>
+                            <div class="invest-data">
+                                <div class="invest-data-amount g-2">
+                                    <div class="invest-data-history">
+                                        <div class="title">Status</div>
+                                        <div class="amount">
+                                            {% if user_data.progress.has_completed_quiz %}
+                                            <span class="text-success small"><em
+                                                    class="icon ni ni-check-circle-fill"></em> Completed</span>
+                                            {% else %}
+                                            <span class="text-warning small"><em
+                                                    class="icon ni ni-alert-circle-fill"></em> Pending</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="invest-data-history">
+                                        <div class="title">Report</div>
+                                        <div class="amount">
+                                            {% if user_data.progress.report_downloaded %}
+                                            <span class="text-info small">
+                                                <a
+                                                    href="{% url 'dashboard:wellness_report_detail' user_data.user_id %}">
+                                                    <em class="icon ni ni-download-cloud"></em>
+                                                    Downloaded</span></a>
+                                            {% else %}
+                                            <span class="text-soft small">Not Downloaded</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Progress -->
+                <div class="col-md-6">
+                    <div class="card card-bordered card-full">
+                        <div class="card-inner">
+                            <div class="card-title-group align-start mb-0">
+                                <div class="card-title">
+                                    <h6 class="subtitle">Learning Progress</h6>
+                                </div>
+                            </div>
+                            <div class="row g-3 mt-1">
+                                <div class="col-6">
+                                    <div class="h5 mb-0">{{ user_data.progress.modules_completed }}</div>
+                                    <div class="sub-text">Modules Finished</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="h5 mb-0">{{ user_data.progress.lessons_completed }}</div>
+                                    <div class="sub-text">Lessons Completed</div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <h6 class="overline-title-alt mb-1">Engagement</h6>
+                                <div class="d-flex align-items-center">
+                                    {% if user_data.progress.calculator_used %}
+                                    <span class="badge badge-dim bg-info me-2">Used Calculators</span>
+                                    {% else %}
+                                    <span class="badge badge-dim bg-light me-2">No Calculator Use</span>
+                                    {% endif %}
+
+                                    {% if user_data.progress.has_certificate %}
+                                    <span class="badge badge-dim bg-success">Certificate Issued</span>
+                                    {% else %}
+                                    <span class="badge badge-dim bg-light">No Certificate</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KYC Documents -->
+                <div class="col-12">
+                    <div class="card card-bordered card-full">
+                        <div class="card-inner">
+                            <div class="card-title-group align-start mb-0">
+                                <div class="card-title">
+                                    <h6 class="subtitle">KYC Documents</h6>
+                                </div>
+                            </div>
+                            {% if user_data.kyc_documents %}
+                            <div class="row g-3 mt-1">
+                                {% for doc in user_data.kyc_documents %}
+                                <div class="col-sm-6 col-lg-6">
+                                    <div class="gallery card card-bordered">
+                                        <div class="gallery-body card-inner align-center justify-between flex-wrap g-2">
+                                            <div class="user-card">
+                                                <div class="user-info">
+                                                    <span class="lead-text">{{ doc.type_display }}</span>
+                                                    <span class="sub-text">{{ doc.number }}</span>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                {% if doc.file_url %}
+                                                <a href="{{ doc.file_url }}" target="_blank"
+                                                    class="btn btn-icon btn-trigger">
+                                                    <em class="icon ni ni-eye"></em>
+                                                </a>
+                                                <a href="{{ doc.file_url }}" download class="btn btn-icon btn-trigger">
+                                                    <em class="icon ni ni-download"></em>
+                                                </a>
+                                                {% else %}
+                                                <span class="badge badge-dim bg-danger">File Missing</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="card-footer border-top text-muted small">
+                                            Uploaded: {{ doc.uploaded_at|date:"d M, Y" }}
+                                            {% if doc.rejection_reason %}
+                                            <div class="text-danger mt-1">
+                                                Reason: {{ doc.rejection_reason }}
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <div class="g-2 mt-2">
+                                <span class="text-soft">No KYC documents uploaded.</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="col-12">
+                    <div class="card card-bordered card-full">
+                        <div class="card-inner">
+                            <h6 class="title mb-3">Available Actions</h6>
+                            <div class="g-3">
+                                <!-- {% if user_data.progress.latest_attempt_id %}
+                                <a href="/api/quiz/admin/attempts/{{ user_data.progress.latest_attempt_id }}/"
+                                    class="btn btn-dim btn-primary" target="_blank">
+                                    <em class="icon ni ni-file-text"></em><span>View Latest Report JSON</span>
+                                </a>
+                                {% endif %} -->
+                                <button class="btn btn-dim btn-danger" disabled>
+                                    <em class="icon ni ni-user-cross"></em><span>Suspend User (Coming Soon)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

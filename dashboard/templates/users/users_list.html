@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} User Management | Orca {% endblock %}
+
+{% block content %}
+<div class="nk-block-head nk-block-head-sm">
+    <div class="nk-block-between">
+        <div class="nk-block-head-content">
+            <h3 class="nk-block-title page-title">Users List</h3>
+            <div class="nk-block-des text-soft">
+                <p>You have total {{ total_count }} users.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nk-block">
+    <div class="card card-bordered card-stretch">
+        <div class="card-inner-group">
+            <div class="card-inner p-0">
+                <div class="nk-tb-list nk-tb-ulist">
+                    <div class="nk-tb-item nk-tb-head">
+                        <div class="nk-tb-col"><span class="sub-text">User</span></div>
+                        <div class="nk-tb-col tb-col-mb"><span class="sub-text">Engagement</span></div>
+                        <div class="nk-tb-col tb-col-md"><span class="sub-text">Progress</span></div>
+                        <div class="nk-tb-col tb-col-lg"><span class="sub-text">Status</span></div>
+                        <div class="nk-tb-col tb-col-md"><span class="sub-text">Latest Score</span></div>
+                        <div class="nk-tb-col nk-tb-col-tools text-end">
+                        </div>
+                    </div><!-- .nk-tb-item -->
+
+                    {% for user in users %}
+                    <div class="nk-tb-item">
+                        <div class="nk-tb-col">
+                            <a href="{% url 'dashboard:user_detail' user.user_id %}">
+                                <div class="user-card">
+                                    <div class="user-avatar bg-primary">
+                                        {% if user.profile.profile_image %}
+                                        <img src="{{ user.profile.profile_image }}" alt="{{ user.full_name }}"
+                                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                                        {% else %}
+                                        <span>{{ user.full_name|slice:":2"|upper }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="user-info">
+                                        <span class="tb-lead">{{ user.full_name }} <span
+                                                class="dot dot-success d-md-none ms-1"></span></span>
+                                        <span>{{ user.email }}</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="nk-tb-col tb-col-mb">
+                            <ul class="list-inline list-inline-sm">
+                                <li>
+                                    {% if user.progress.has_completed_quiz %}
+                                    <span class="badge badge-dim bg-success" title="Quiz Completed">Quiz</span>
+                                    {% else %}
+                                    <span class="badge badge-dim bg-light text-soft" title="Quiz Pending">Quiz</span>
+                                    {% endif %}
+                                </li>
+                                <li>
+                                    {% if user.progress.calculator_used %}
+                                    <span class="badge badge-dim bg-info" title="Calculator Used">Calc</span>
+                                    {% else %}
+                                    <span class="badge badge-dim bg-light text-soft" title="No Calc">Calc</span>
+                                    {% endif %}
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="nk-tb-col tb-col-md">
+                            <div class="user-info">
+                                <span class="sub-text">{{ user.progress.modules_completed }} Modules</span>
+                                <span class="sub-text">{{ user.progress.lessons_completed }} Lessons</span>
+                            </div>
+                        </div>
+                        <div class="nk-tb-col tb-col-lg">
+                            {% if user.is_active %}
+                            <span class="tb-status text-success">Active</span>
+                            {% else %}
+                            <span class="tb-status text-danger">Inactive</span>
+                            {% endif %}
+                        </div>
+                        <div class="nk-tb-col tb-col-md">
+                            {% if user.progress.latest_quiz_score is not None %}
+                            <span class="tb-amount">{{ user.progress.latest_quiz_score }} <span
+                                    class="currency">PTS</span></span>
+                            {% else %}
+                            <span class="text-soft">N/A</span>
+                            {% endif %}
+                        </div>
+                        <div class="nk-tb-col nk-tb-col-tools">
+                            <ul class="nk-tb-actions gx-1">
+                                <li>
+                                    <div class="drodown">
+                                        <a href="{% url 'dashboard:user_detail' user.user_id %}"
+                                            class="btn btn-trigger btn-icon" title="View Details">
+                                            <em class="icon ni ni-eye"></em>
+                                        </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div><!-- .nk-tb-item -->
+                    {% empty %}
+                    <div class="nk-tb-item">
+                        <div class="nk-tb-col text-center py-5" colspan="6">
+                            <span class="text-soft">No users found.</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div><!-- .nk-tb-list -->
+            </div><!-- .card-inner -->
+        </div><!-- .card-inner-group -->
+    </div><!-- .card -->
+</div><!-- .nk-block -->
+{% endblock %}

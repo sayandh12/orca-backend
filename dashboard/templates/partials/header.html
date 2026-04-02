@@ -1,0 +1,117 @@
+{% load static %}
+<style>
+    /* Orca Theme Avatar Styling for Header */
+    .user-dropdown .user-avatar {
+        background: #107468 !important;
+        color: white !important;
+        border: 2px solid #107468 !important;
+    }
+
+    .user-dropdown .user-avatar.sm {
+        background: #107468 !important;
+        color: white !important;
+        border: 2px solid #107468 !important;
+    }
+
+    .user-dropdown .user-avatar em {
+        color: white !important;
+    }
+
+    /* Dropdown avatar styling */
+    .dropdown-inner .user-card .user-avatar {
+        background: #107468 !important;
+        color: white !important;
+        border: 2px solid #107468 !important;
+    }
+
+    /* Override any default avatar colors */
+    .user-avatar {
+        background: #107468 !important;
+        color: white !important;
+    }
+
+    /* Ensure text inside avatar is white */
+    .user-avatar span {
+        color: white !important;
+        font-weight: 600 !important;
+    }
+</style>
+<div class="nk-header nk-header-fixed is-dark">
+    <div class="container-xl wide-xl">
+        <div class="nk-header-wrap">
+            <div class="nk-menu-trigger d-xl-none ms-n1 me-3">
+                <a href="#" class="nk-nav-toggle nk-quick-nav-icon" data-target="sidebarMenu">
+                    <em class="icon ni ni-menu"></em>
+                </a>
+            </div>
+            <div class="nk-header-brand d-xl-none">
+                <a href="{% url 'dashboard:index' %}" class="logo-link">
+                    <img class="logo-light logo-img" src="{% static 'images/logo.png' %}" alt="Orca Logo">
+                    <img class="logo-dark logo-img" src="{% static 'images/logo.png' %}" alt="Orca Logo">
+                </a>
+            </div>
+            <div class="nk-header-menu is-light">
+                <div class="nk-header-menu-inner">
+                    <ul class="nk-menu nk-menu-main">
+                        {% block header_menu %}{% endblock %}
+                    </ul>
+                </div>
+            </div>
+            <div class="nk-header-tools">
+                <ul class="nk-quick-nav">
+                    {% block header_tools %}
+                    <li class="dropdown user-dropdown">
+                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                            <div class="user-toggle">
+                                <div class="user-avatar sm">
+                                    <em class="icon ni ni-user-alt"></em>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-md dropdown-menu-end">
+                            <div class="dropdown-inner user-card-wrap bg-lighter d-none d-md-block">
+                                <div class="user-card">
+                                    <div class="user-avatar">
+                                        {% if user.is_authenticated %}
+                                        {% with display_name=user.get_full_name|default:user.email|default:user.get_username %}
+                                        <span>{{ display_name|slice:":2"|upper }}</span>
+                                        {% endwith %}
+                                        {% else %}
+                                        <span>AB</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="user-info">
+                                        {% if user.is_authenticated %}
+                                        {% with display_name=user.get_full_name|default:user.email|default:user.get_username %}
+                                        <span class="lead-text">{{ display_name }}</span>
+                                        {% endwith %}
+                                        <span class="sub-text">{{ user.email|default:user.get_username }}</span>
+                                        {% else %}
+                                        <span class="lead-text">Guest User</span>
+                                        <span class="sub-text">guest@example.com</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dropdown-inner">
+                                <ul class="link-list">
+                                    {% if user.is_authenticated %}
+                                    <li><a href="{% url 'dashboard:admin_profile' %}"><em
+                                                class="icon ni ni-user-alt"></em><span>View Profile</span></a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="{% url 'dashboard:admin-logout' %}"><em
+                                                class="icon ni ni-signout"></em><span>Sign out</span></a></li>
+                                    {% else %}
+                                    <li><a href="{% url 'dashboard:admin_login' %}"><em
+                                                class="icon ni ni-signin"></em><span>Sign in</span></a></li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    {% endblock %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

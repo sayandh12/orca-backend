@@ -1,0 +1,1277 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ORCA Financial Wellness Score Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+            /* Handled by PDF service */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1a1a1b;
+            line-height: 1.5;
+            background-color: #ffffff;
+            counter-reset: page 0;
+        }
+
+        .page {
+            width: 100%;
+            height: 257mm;
+            /* A4 (297mm) - Top/Bottom Margins (40mm) */
+            padding: 0;
+            box-sizing: border-box;
+            position: relative;
+            counter-increment: page;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            page-break-after: always;
+            page-break-inside: avoid;
+            overflow: hidden;
+        }
+
+        .header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            /* Clearfix */
+            page-break-inside: avoid;
+        }
+
+        .logo {
+            float: left;
+            height: 45px;
+        }
+
+        .report-title {
+            float: right;
+            text-align: right;
+        }
+
+        .report-title h1 {
+            margin: 0;
+            font-size: 18pt;
+            color: #0f172a;
+            letter-spacing: 0.05em;
+            font-weight: 800;
+        }
+
+        .client-info-grid {
+            margin-bottom: 40px;
+            overflow: hidden;
+            /* Clearfix */
+            width: 100%;
+        }
+
+        .info-card {
+            float: left;
+            width: 23%;
+            /* Approx 1/4 with gap */
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-right: 2%;
+            box-sizing: border-box;
+        }
+
+        .info-card:last-child {
+            margin-right: 0;
+        }
+
+        .info-label {
+            font-size: 8pt;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 11pt;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .score-section {
+            text-align: left;
+            margin-bottom: 25px;
+            padding: 15px 0;
+            background: transparent;
+            border-radius: 0;
+            clear: both;
+        }
+
+        .score-headline {
+            font-size: 11pt;
+            color: #475569;
+            margin-bottom: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .score-value-large {
+            font-size: 36pt;
+            font-weight: 900;
+            color: #2563eb;
+            line-height: 1;
+            margin: 0;
+        }
+
+        .score-max {
+            font-size: 14pt;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .evaluation-section {
+            margin-top: 30px;
+            clear: both;
+        }
+
+        .evaluation-header {
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .eval-title {
+            float: left;
+            font-size: 16pt;
+            font-weight: 700;
+            color: #0f172a;
+            margin-right: 15px;
+        }
+
+        .band-tag {
+            float: left;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 12pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* Band Colors */
+        .band-Critical {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .band-At-Risk {
+            background-color: #ffedd5;
+            color: #9a3412;
+        }
+
+        .band-Vulnerable {
+            background-color: #fef9c3;
+            color: #854d0e;
+        }
+
+        .band-Developing {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .band-Strong {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .visual-scale {
+            margin-bottom: 60px;
+            position: relative;
+            padding-top: 25px;
+            width: 100%;
+            overflow: hidden;
+            clear: both;
+        }
+
+        .scale-item {
+            float: left;
+            width: 19.6%;
+            /* Slightly less than 20% to avoid wrap */
+            height: 12px;
+            margin-right: 0.5%;
+            border-radius: 4px;
+            background-color: #e2e8f0;
+            position: relative;
+            text-align: center;
+        }
+
+        .scale-item:last-child {
+            margin-right: 0;
+        }
+
+        .scale-label {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            font-size: 8pt;
+            font-weight: 600;
+            color: #94a3b8;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Scale Highlighting */
+        .scale-Critical {
+            background-color: #ef4444;
+        }
+
+        .scale-At-Risk {
+            background-color: #f97316;
+        }
+
+        .scale-Vulnerable {
+            background-color: #eab308;
+        }
+
+        .scale-Developing {
+            background-color: #22c55e;
+        }
+
+        .scale-Strong {
+            background-color: #3b82f6;
+        }
+
+        .scale-active .scale-label {
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 9pt;
+        }
+
+        .scale-active::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            margin-left: -8px;
+            /* Correct centering */
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid currentColor;
+        }
+
+        .band-description-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            font-size: 12pt;
+            color: #334155;
+            font-style: italic;
+            clear: both;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 20mm;
+            right: 20mm;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            background: white;
+            z-index: 9999;
+            overflow: hidden;
+            /* Clearfix */
+            font-size: 8pt;
+            color: #94a3b8;
+            page-break-inside: avoid;
+        }
+
+        .footer-left {
+            float: left;
+        }
+
+        .footer-right {
+            float: right;
+        }
+
+        .page-number::after {
+            content: "Page " counter(page);
+        }
+
+        /* Breakdown Page Styles */
+        .breakdown-page {
+            page-break-before: always;
+            padding-top: 20mm;
+        }
+
+        .breakdown-header {
+            margin-bottom: 30px;
+        }
+
+        .breakdown-header h2 {
+            font-size: 20pt;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breakdown-header p {
+            font-size: 11pt;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .breakdown-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            clear: both;
+        }
+
+        .card-left {
+            float: left;
+            width: 35%;
+        }
+
+        .card-right {
+            float: right;
+            width: 60%;
+        }
+
+        .dimension-name {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+            text-transform: capitalize;
+        }
+
+        .dimension-status {
+            font-size: 9pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .status-strong {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-developing {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-vulnerable {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .status-at-risk {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .status-critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .score-display {
+            text-align: right;
+            margin-bottom: 8px;
+        }
+
+        .score-val {
+            font-size: 18pt;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .score-max-99 {
+            font-size: 10pt;
+            color: #94a3b8;
+        }
+
+        .progress-container {
+            height: 10px;
+            background: #f1f5f9;
+            border-radius: 5px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 5px;
+        }
+
+        /* Progress Bar Colors based on Score */
+        .bar-strong {
+            background-color: #22c55e;
+        }
+
+        .bar-developing {
+            background-color: #3b82f6;
+        }
+
+        .bar-vulnerable {
+            background-color: #eab308;
+        }
+
+        .bar-at-risk {
+            background-color: #f97316;
+        }
+
+        .bar-critical {
+            background-color: #ef4444;
+        }
+
+        .dimension-insight {
+            font-size: 10pt;
+            color: #475569;
+            margin-top: 15px;
+            line-height: 1.4;
+            clear: both;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 10px;
+        }
+
+        .logo_title {
+            float: left;
+            overflow: hidden;
+        }
+
+        .logo_title .logo {
+            float: left;
+            margin-right: 12px;
+        }
+
+        .logo_title p {
+            float: left;
+            font-size: 20pt;
+            font-weight: 800;
+            color: #04767E;
+            margin: 5px 0 0 0;
+            line-height: 1;
+        }
+
+        /* Detailed Dimension Pages */
+        .detailed-page {
+            page-break-before: always;
+            padding-top: 10mm;
+        }
+
+        .dimension-detail-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .detail-header {
+            overflow: hidden;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .detail-title {
+            float: left;
+            font-size: 14pt;
+            font-weight: 700;
+            color: #1e293b;
+            text-transform: capitalize;
+        }
+
+        .detail-score {
+            float: right;
+            font-size: 14pt;
+            font-weight: 800;
+            color: #04767E;
+        }
+
+        .detail-evaluation {
+            font-size: 10.5pt;
+            line-height: 1.5;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+        .reference-questions {
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 12px;
+            border-left: 4px solid #04767E;
+        }
+
+        .reference-title {
+            font-size: 9.5pt;
+            font-weight: 800;
+            color: #04767E;
+            margin-bottom: 10px;
+            display: block;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        /* The '!' icon */
+        .info-icon {
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 18px;
+            height: 18px;
+            background: #04767E;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 18px;
+            font-size: 12pt;
+            font-weight: 900;
+            font-style: normal;
+        }
+
+        .question-item {
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .q-text {
+            font-size: 9.5pt;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .a-grid {
+            overflow: hidden;
+            font-size: 9pt;
+        }
+
+        .a-user {
+            float: left;
+            width: 48%;
+            color: #475569;
+        }
+
+        .a-rec {
+            float: right;
+            width: 48%;
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .label-sm {
+            font-size: 8pt;
+            text-transform: uppercase;
+            color: #94a3b8;
+            display: block;
+        }
+
+        /* F.I.R.E. Page Styles */
+        .fire-page {
+            page-break-before: always;
+        }
+
+        .fire-page .fire-header-text {
+            font-size: 11pt;
+            margin-bottom: 25px;
+        }
+
+        .fire-page .fire-amount-display {
+            font-size: 42pt;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        .fire-page .fire-amount-display span.currency {
+            margin-right: 15px;
+        }
+
+        .fire-page .fire-target-age {
+            font-size: 14pt;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .fire-page h2 {
+            font-size: 14pt;
+            font-weight: 800;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .fire-page p {
+            font-size: 10.5pt;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        .fire-page strong.fire-green {
+            color: #059669;
+        }
+
+        .fire-page strong.fire-red {
+            color: #dc2626;
+        }
+
+        .fire-page ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 12px;
+        }
+
+        .fire-page li {
+            font-size: 10.5pt;
+            margin-bottom: 8px;
+            padding-left: 0;
+            color: #334155;
+        }
+
+        .fire-page li strong {
+            color: #1e293b;
+        }
+
+        /* Glossary Page Styles */
+        .glossary-page .glossary-list {
+            margin-top: 5px;
+        }
+
+        .glossary-item {
+            margin-bottom: 8px;
+            font-size: 10.5pt;
+            line-height: 1.45;
+            color: #334155;
+        }
+
+        .glossary-item strong {
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .glossary-item p {
+            margin: 2px 0 0 22px;
+            color: #475569;
+            font-size: 10pt;
+        }
+
+        /* Disclaimer Styling */
+        .disclaimer-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 8.5pt;
+            line-height: 1.5;
+            color: #64748b;
+            text-align: justify;
+        }
+
+        .disclaimer-section strong {
+            color: #475569;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+        <header class="header" style="border-bottom: 2px solid #a1a1aa; padding-bottom: 15px; margin-bottom: 30px;">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+        </header>
+
+        <h1
+            style="font-size: 18pt; font-weight: 800; color: #000; text-transform: uppercase; margin: 0 0 30px 0; letter-spacing: 0.02em;">
+            ORCA FINANCIAL WELLNESS SCORE REPORT
+        </h1>
+
+        <div style="margin-bottom: 30px; border-bottom: 2px solid #a1a1aa; padding-bottom: 30px; line-height: 1.8;">
+            <div style="font-weight: 800; font-size: 11pt;">Client Name: <span style="font-weight: 500;">{{ report.profile_summary.user_profile.name|default:"N/A" }}</span></div>
+            <div style="font-weight: 800; font-size: 11pt;">Age: <span style="font-weight: 500;">{{ report.profile_summary.user_profile.age|default:"N/A" }}</span></div>
+            <div style="height: 15px;"></div>
+            <div style="font-weight: 800; font-size: 11pt;">Report Date: <span style="font-weight: 500;">{{ completed_at }}</span></div>
+            <div style="font-weight: 800; font-size: 11pt;">Report ID: <span style="font-weight: 500;">{{ report.report_id }}</span></div>
+        </div>
+
+        <section class="score-section">
+            <div class="score-headline">FinCheck SCORE</div>
+            <div class="score-value-large">
+                {{ report.score_breakdown.total_score }}<span class="score-max">/999</span>
+            </div>
+            <div style="font-size: 9pt; color: #64748b; margin-top: 4px;">Overall Financial Wellness Index</div>
+        </section>
+
+        <section class="evaluation-section">
+            <div class="evaluation-header">
+                <span class="eval-title">Overall Evaluation:</span>
+                <span class="band-tag band-{{ report.score_breakdown.rating|slugify|title }}">
+                    {{ report.score_breakdown.rating }}
+                </span>
+            </div>
+
+            <div class="visual-scale">
+                {% with current_rating=report.score_breakdown.rating %}
+                <div class="scale-item {% if current_rating == 'Critical' %}scale-Critical scale-active{% endif %}" {% if current_rating == 'Critical' %}style="color: #ef4444;" {% endif %}>
+                    <span class="scale-label">Critical</span>
+                </div>
+                <div class="scale-item {% if current_rating == 'At Risk' %}scale-At-Risk scale-active{% endif %}" {% if current_rating == 'At Risk' %}style="color: #f97316;" {% endif %}>
+                    <span class="scale-label">At Risk</span>
+                </div>
+                <div class="scale-item {% if current_rating == 'Vulnerable' %}scale-Vulnerable scale-active{% endif %}" {% if current_rating == 'Vulnerable' %}style="color: #eab308;" {% endif %}>
+                    <span class="scale-label">Vulnerable</span>
+                </div>
+                <div class="scale-item {% if current_rating == 'Developing' %}scale-Developing scale-active{% endif %}" {% if current_rating == 'Developing' %}style="color: #22c55e;" {% endif %}>
+                    <span class="scale-label">Developing</span>
+                </div>
+                <div class="scale-item {% if current_rating == 'Strong' %}scale-Strong scale-active{% endif %}" {% if current_rating == 'Strong' %}style="color: #3b82f6;" {% endif %}>
+                    <span class="scale-label">Strong</span>
+                </div>
+                {% endwith %}
+            </div>
+
+            <div class="band-description-box band-{{ report.score_breakdown.rating|slugify|title }}">
+                {{ report.band_description }}
+            </div>
+        </section>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+
+    <div class="page breakdown-page">
+        <header class="header">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+            <div class="report-title">
+                <h1>FINANCIAL HEALTH BREAKDOWN</h1>
+            </div>
+        </header>
+
+        <div class="breakdown-header">
+            <p>Each area below is scored out of 99 and represents a critical part of your financial life. (Part 1)
+            </p>
+        </div>
+
+        <div class="breakdown-list">
+            {% for dim in report.score_breakdown.dimensions|slice:":4" %}
+            <div class="breakdown-card">
+                <div class="card-left">
+                    <div class="dimension-name">{{ dim.dimension|title }}</div>
+                    <div class="dimension-status status-{{ dim.status }}">{{ dim.status }}</div>
+                </div>
+                <div class="card-right">
+                    <div class="score-display">
+                        <span class="score-val">{{ dim.score_99 }}</span>
+                        <span class="score-max-99">/99</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar bar-{{ dim.status }}" style="width: {{ dim.score_99 }}%;"></div>
+                    </div>
+                </div>
+                {% if dim.insight %}
+                <div class="dimension-insight">
+                    <!-- {{ dim.insight }} -->
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+
+    <div class="page breakdown-page">
+        <header class="header">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+            <div class="report-title">
+                <h1>FINANCIAL HEALTH BREAKDOWN</h1>
+            </div>
+        </header>
+
+        <div class="breakdown-header">
+            <p>Each area below is scored out of 99 and represents a critical part of your financial life. (Part 2)
+            </p>
+        </div>
+
+        <div class="breakdown-list">
+            {% for dim in report.score_breakdown.dimensions|slice:"4:" %}
+            <div class="breakdown-card">
+                <div class="card-left">
+                    <div class="dimension-name">{{ dim.dimension|title }}</div>
+                    <div class="dimension-status status-{{ dim.status }}">{{ dim.status }}</div>
+                </div>
+                <div class="card-right">
+                    <div class="score-display">
+                        <span class="score-val">{{ dim.score_99 }}</span>
+                        <span class="score-max-99">/99</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar bar-{{ dim.status }}" style="width: {{ dim.score_99 }}%;"></div>
+                    </div>
+                </div>
+                {% if dim.insight %}
+                <div class="dimension-insight">
+                    <!-- {{ dim.insight }} -->
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+
+    <!-- Detailed Breakdown Pages (One Per Dimension) -->
+    {% for dim in report.score_breakdown.dimensions %}
+    <div class="page detailed-page">
+        <header class="header">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+            <div class="report-title">
+                <h1>DETAILED DIMENSION BREAKDOWN</h1>
+            </div>
+        </header>
+
+        <div class="breakdown-header">
+            <p>Full breakdown of your responses and recommended practices for <strong>{{ dim.dimension|title }}</strong>.</p>
+        </div>
+
+        <div class="detailed-list">
+            <div class="dimension-detail-block">
+                <div class="detail-header">
+                    <div class="detail-title">{{ dim.dimension|title }}</div>
+                    <div class="detail-score">Score: {{ dim.score_99 }} / 99</div>
+                </div>
+                <div class="detail-evaluation">
+                    <!-- {{ dim.insight }} -->
+                </div>
+                <div class="reference-questions">
+                    <span class="reference-title">
+                        <i class="info-icon">!</i>
+                        Questions for Reference
+                    </span>
+                    {% for q in dim.questions %}
+                    <div class="question-item">
+                        <div class="q-text">{{ q.question_text }}</div>
+                        <div class="a-grid">
+                            <div class="a-user">
+                                <span class="label-sm">Your Answer</span>
+                                {{ q.user_answer }}
+                            </div>
+                            <div class="a-rec">
+                                <span class="label-sm">Recommended Answer</span>
+                                {{ q.best_answer }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Page: Financial Freedom Target -->
+    <div class="page fire-page">
+        <header class="header">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+            <div class="report-title">
+                <h1>YOUR FINANCIAL FREEDOM TARGET</h1>
+            </div>
+        </header>
+
+        <p class="fire-header-text">
+            Your <strong class="fire-green">F.I.R.E.</strong> (Financial Independence, Retirement Early) <strong
+                class="fire-green">amount</strong> is:
+        </p>
+
+        <div class="fire-amount-display">
+            <span class="currency">₹</span>{{ report.fire_data.fire_amount }}
+        </div>
+
+        <div class="fire-target-age">
+            Target Age: {{ report.fire_data.target_age }} years
+        </div>
+
+        <h2>The Reality of F.I.R.E.</h2>
+        <p>
+            Most of us spend our lives trading our <strong class="fire-red">time for money</strong> just to pay for our
+            basic
+            needs—food, a roof, and clothes. We call this "working for a living."
+        </p>
+        <p>
+            F.I.R.E. is simply when you stop trading your time for money.
+        </p>
+        <p>
+            <strong>The Cost of Your Life:</strong> You know it costs you <strong class="fire-green">₹{{ report.fire_data.monthly_expenses }}</strong> every month to take care of yourself
+            and your family.
+        </p>
+        <p>
+            <strong>The Safety Net:</strong> Instead of spending everything you earn, you build a total savings of
+            <strong class="fire-green">₹{{ report.fire_data.fire_amount }}</strong>.
+        </p>
+        <p>
+            <strong>The Freedom:</strong> Once you have this amount, your savings "work" for you. They stay tucked
+            away, but they generate <strong class="fire-green">₹{{ report.fire_data.monthly_income_support }}</strong>
+            every single month. This money covers your bills
+            forever, so you never have to worry about a paycheck again.
+        </p>
+
+        <h2>What is Retirement, Really?</h2>
+        <p>
+            Retirement isn’t about being old, tired, or sitting in a rocking chair doing nothing.
+            <strong>Retirement is actually "Total Freedom."</strong>
+        </p>
+        <p>
+            It is the prize you win when you have these four keys:
+        </p>
+        <ul>
+            <li><strong>Time:</strong> You decide when to wake up.</li>
+            <li><strong>Health:</strong> You are young enough to actually enjoy your life.</li>
+            <li><strong>Location:</strong> You can be anywhere in the world.</li>
+            <li><strong>Money:</strong> Your bills are already paid.</li>
+        </ul>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page: Fat F.I.R.E. Continuation -->
+    <div class="page fire-page">
+        <header class="header">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+            <div class="report-title">
+                <h1>FREEDOM TARGET</h1>
+            </div>
+        </header>
+
+        <p>
+            <strong>The Secret:</strong> The sooner you build your <strong class="fire-red">'Freedom Fund,'</strong> the
+            more years you have to explore
+            the world, try new hobbies, and spend time with people you love. You aren't retiring from work; you are
+            retiring to a life of <strong style="color: #eab308;">adventure</strong> and <strong
+                style="color: #059669;">peace</strong>.
+        </p>
+
+        <h2 style="margin-top: 30px;">Is your "Freedom Fund" under construction?</h2>
+        <p
+            style="font-style: italic; color: #475569; margin-left: 20px; border-left: 3px solid #e2e8f0; padding-left: 15px; margin-bottom: 25px;">
+            Schedule a call with an ORCA personal financial advisor to realign your savings, investments, and retirement
+            strategy.
+        </p>
+
+        <p>
+            Your money tree (<strong class="fire-red">Freedom Fund</strong>) is still a <strong>sapling</strong>. It’s
+            growing, but it isn’t quite
+            tall enough to provide shade yet. You just need to keep watering it until it can stand on its own.
+        </p>
+
+        <p>
+            <strong class="fire-red">The Next Move:</strong> If you're behind schedule, you can chat with the pros at
+            ORCA.
+            Think of them like specialized engineers for your finances. They’ll look at your
+            blueprints (your savings and investments) and help you optimize the build so
+            you hit your goal on time.
+        </p>
+
+        <div style="border-top: 2px solid #e2e8f0; margin: 30px 0;"></div>
+
+        <h2 style="font-size: 20pt; margin-bottom: 15px;">The Bonus Level: Fat F.I.R.E.</h2>
+        <p style="font-style: italic; font-weight: 600; margin-bottom: 20px;">(For those who want the <span
+                class="fire-red">VIP Experience</span>)</p>
+
+        <p>
+            If regular F.I.R.E. is about having enough to cover the basics forever, Fat F.I.R.E. is
+            about upgrading your entire life to First Class.
+        </p>
+
+        <p>
+            Your <strong class="fire-green">FAT F.I.R.E.</strong> (Financial Independence, Retirement Early) <strong
+                class="fire-green">amount</strong> is:
+        </p>
+
+        <div class="fire-amount-display">
+            <span class="currency">₹</span>{{ report.fire_data.fat_fire_amount }}
+        </div>
+
+        <div class="fire-target-age">
+            Target Age: {{ report.fire_data.fat_fire_target_age }} years
+        </div>
+
+        <p>
+            Think of it this way: instead of just building a "Freedom Fund" that pays for your rent and
+            groceries, you’re building something Big. This version doesn't just cover the "Life
+            Subscription"—it covers the <strong class="fire-red">premium add-ons</strong>, the DLCs (<em>Discretionary
+                Lifestyle Costs</em>),
+            and the <strong class="fire-red">luxury upgrades</strong>.
+        </p>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+    <!-- Page: Fat F.I.R.E. Details -->
+    <div class="page fire-page">
+        <header class="header">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+            <div class="report-title">
+                <h1>FREEDOM TARGET</h1>
+            </div>
+        </header>
+
+        <h2>What Fat F.I.R.E. looks like:</h2>
+        <ul style="margin-left: 20px; list-style-type: disc;">
+            <li style="margin-bottom: 15px;">
+                <strong>No Compromises:</strong> You aren’t just "retiring"; you’re living a high-spend lifestyle
+                without ever needing a paycheck.
+            </li>
+            <li style="margin-bottom: 15px;">
+                <strong>The "Yes" Fund:</strong> Want to fly business class, eat at Michelin-star restaurants, or buy
+                that dream beach house? Fat F.I.R.E. means your investments are large enough to
+                say "Yes" to the best versions of everything.
+            </li>
+            <li style="margin-bottom: 15px;">
+                <strong>Safety Net Plus:</strong> You have a massive buffer, so even if the world gets expensive, your
+                lifestyle stays exactly the same.
+            </li>
+        </ul>
+
+        <div style="border-top: 2px solid #e2e8f0; margin: 40px 0;"></div>
+
+        <p style="font-size: 13pt; line-height: 1.8;">
+            <strong>The Difference:</strong> Regular F.I.R.E. is about <strong style="color: #059669;">Financial
+                Independence</strong>. <br>
+            Fat F.I.R.E. is about <strong style="color: #059669;">Financial Abundance</strong>.
+        </p>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+    <!-- Page: Glossary -->
+    <div class="page glossary-page">
+        <header class="header">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+            <div class="report-title">
+                <h1>GLOSSARY</h1>
+            </div>
+        </header>
+
+        <div class="glossary-list">
+            <div class="glossary-item">
+                1. <strong>FIRE (Financial Independence, Retire Early) Calculation:</strong> A method to figure out how
+                much money you need to save and invest so you can live without working for a salary. It estimates the
+                amount required to cover your yearly expenses from your investments.
+            </div>
+
+            <div class="glossary-item">
+                2. <strong>Investment Diversification:</strong> Not putting all your money in one place.
+                <p>It means spreading your investments across different options (stocks, mutual funds, gold, etc.) so
+                    that if one goes down, others can help reduce the loss.</p>
+            </div>
+
+            <div class="glossary-item">
+                3. <strong>SIP (Systematic Investment Plan):</strong> A way to invest a fixed amount regularly
+                (monthly/weekly) in mutual funds.
+                <p>It helps you build wealth slowly and reduces the risk of investing all money at the wrong time.</p>
+            </div>
+
+            <div class="glossary-item">
+                4. <strong>Income Resilience:</strong> Your ability to continue managing life financially even if one
+                income source stops.
+                <p>This can come from savings, side income, insurance, or investments.</p>
+            </div>
+
+            <div class="glossary-item">
+                5. <strong>Emergency Fund:</strong> Money kept aside only for unexpected situations like medical
+                emergencies, job loss, or urgent repairs.
+                <p>Usually, it should cover 3–6 months of living expenses.</p>
+            </div>
+
+            <div class="glossary-item">
+                6. <strong>Credit Score:</strong> A number that shows how reliable you are at repaying loans and credit
+                cards. A higher score makes it easier to get loans at lower interest rates.
+            </div>
+
+            <div class="glossary-item">
+                7. <strong>Portfolio:</strong> The complete list of all your investments — such as mutual funds, shares,
+                fixed deposits, gold, property, etc.
+            </div>
+
+            <div class="glossary-item">
+                8. <strong>Market Fall:</strong> A period when stock prices or investment values go down for some time.
+                It is normal in markets, but long-term investors usually stay invested instead of panicking.
+            </div>
+
+            <div class="glossary-item">
+                9. <strong>Financial Stress:</strong> Worry, anxiety, or pressure caused by money problems, such as
+                debt, low savings, or uncertain income.
+            </div>
+
+            <div class="glossary-item">
+                10. <strong>Financial Literacy:</strong> The knowledge and skills needed to manage money wisely —
+                including budgeting, saving, investing, borrowing, and planning for the future.
+            </div>
+
+            <div class="glossary-item">
+                11. <strong>Budgeting:</strong> Planning how you will spend and save your money each month.
+            </div>
+
+            <div class="glossary-item">
+                12. <strong>Savings:</strong> Money you keep aside instead of spending.
+            </div>
+
+            <div class="glossary-item">
+                13. <strong>EMI (Equated Monthly Instalment):</strong> The fixed monthly amount you pay to repay a loan
+                (home loan, car loan, etc.).
+            </div>
+
+            <div class="glossary-item">
+                14. <strong>Credit Health:</strong> The overall condition of your borrowing habits, including your
+                credit score, loan repayments, and debt levels.
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+    <!-- Page: Glossary Continuation -->
+    <div class="page glossary-page">
+        <header class="header">
+            <div class="logo_title">
+                <img src="{{ logo_path }}" alt="Orca Logo" class="logo">
+                <p>ORCA</p>
+            </div>
+            <div class="report-title">
+                <h1>GLOSSARY</h1>
+            </div>
+        </header>
+
+        <div class="glossary-list">
+            <div class="glossary-item">
+                15. <strong>Insurance Coverage:</strong> Financial protection provided by insurance in case of events
+                like
+                illness, accident, or property damage.
+            </div>
+
+            <div class="glossary-item">
+                16. <strong>Retirement Readiness:</strong> How prepared you are financially to live comfortably after
+                you
+                stop working.
+            </div>
+
+            <div class="glossary-item">
+                17. <strong>Risk & Return:</strong> The relationship between how much risk you take in an investment
+                and the potential profit you can earn. Higher return usually means higher risk.
+            </div>
+
+            <div class="glossary-item">
+                18. <strong>Money Personality:</strong> Your natural habits and behavior with money — whether you are a
+                saver, spender, investor, or avoider.
+            </div>
+
+            <div class="glossary-item">
+                19. <strong>Investment Frequency:</strong> How often you invest money (monthly, quarterly, yearly, or
+                one-time).
+            </div>
+
+            <div class="glossary-item">
+                20. <strong>Credit Card:</strong> A card that lets you borrow money for purchases and pay it back later,
+                usually with interest if not paid on time.
+            </div>
+        </div>
+
+        <!-- Disclaimer Section -->
+        <div class="disclaimer-section">
+            <strong>Disclaimer:</strong> This Financial Wellness Report is designed for educational and informational
+            purposes only. The scores, insights, and recommendations provided in this report are based
+            solely on the information shared by you and the assumptions used in our internal assessment
+            model. This report does not constitute financial, investment, tax, legal, or insurance advice, nor
+            should it be treated as a substitute for consultation with a qualified financial advisor or other
+            licensed professional. Reasonable care has been taken in preparing this assessment, we do not
+            guarantee the accuracy, completeness, or future performance of any financial strategy or product
+            mentioned. Investment in financial products such as mutual funds, insurance policies,
+            market-linked instruments, or other schemes involves risk, including possible loss of
+            principal. Any product or service recommendations provided are general in nature and should not
+            be interpreted as endorsements or obligations to purchase. We are not responsible for the
+            performance, terms, or actions of third-party financial institutions, insurers, or investment
+            providers. Your financial wellness score is an indicative measure and should be used only as a
+            starting point to better understand your financial health and areas of improvement. By using this
+            report, you acknowledge that financial decisions made based on this information are your sole
+            responsibility.
+        </div>
+
+        <div class="footer">
+            <span class="footer-left">© 2026 Orca Financial Wellness. All rights reserved.</span>
+            <span class="footer-right page-number"></span>
+        </div>
+    </div>
+</body>
+
+</html>
